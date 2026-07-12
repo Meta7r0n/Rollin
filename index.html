@@ -450,6 +450,8 @@
                 this.kv = { W: 0, H: 0 };
                 this.dd = null;
                 this.kb = { left: false, right: false, up: false, down: false };
+                this.rollPointerId = null;
+                this.rollStartY = null;
 
                 this.initUI();
                 this.resetState();
@@ -457,9 +459,9 @@
                 this.runPreloader();
 
                 const rollArea = document.getElementById('screen-roll');
-                ['touchstart', 'touchmove', 'touchend', 'mousedown', 'mouseup'].forEach(evt =>
-                    rollArea.addEventListener(evt, (e) => this.handleRollInput(e, evt), {passive: false})
-                );
+                rollArea.addEventListener('pointerdown', (e) => this.startRollGesture(e));
+                rollArea.addEventListener('pointerup', (e) => this.endRollGesture(e));
+                rollArea.addEventListener('pointercancel', (e) => this.cancelRollGesture(e));
 
                 const fuguBoard = document.getElementById('fugu-board');
                 ['touchstart', 'mousedown'].forEach(evt => fuguBoard.addEventListener(evt, (e) => this.startScalpel(e)));
@@ -581,7 +583,30 @@
                 grid.innerHTML = gridHTML;
             }
 
-            handleRollInput(e, type) { if(type.startsWith('touch')) this.touchStartY = e.touches[0].clientY; if(type.endsWith('up')) { const endY = e.changedTouches ? e.changedTouches[0].clientY : e.clientY; if(this.touchStartY - endY > 50) this.performRollAnimation(); } }
+            startRollGesture(e) {
+                if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0) || this.rollingInProgress) return;
+                e.preventDefault();
+                this.rollPointerId = e.pointerId;
+                this.rollStartY = e.clientY;
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+            }
+            endRollGesture(e) {
+                if (e.pointerId !== this.rollPointerId || this.rollStartY === null) return;
+                e.preventDefault();
+                const swipeDistance = this.rollStartY - e.clientY;
+                this.clearRollGesture(e.currentTarget);
+                if (swipeDistance > 50) this.performRollAnimation();
+            }
+            cancelRollGesture(e) {
+                if (e.pointerId === this.rollPointerId) this.clearRollGesture(e.currentTarget);
+            }
+            clearRollGesture(target) {
+                if (this.rollPointerId !== null && target.hasPointerCapture?.(this.rollPointerId)) {
+                    target.releasePointerCapture(this.rollPointerId);
+                }
+                this.rollPointerId = null;
+                this.rollStartY = null;
+            }
             resetState() { this.currentOrder = null; this.currentIngredients = []; this.attempts = 0; this.slices = 0; this.platedItems = { sushi: false, wasabi: false, chopsticks: false }; this.hasFugu = false; this.fuguPoisoned = false; this.rollingInProgress = false; this.kaijuMode = false; if (this.cleanupTimer) clearInterval(this.cleanupTimer); if (this.banTimer) clearTimeout(this.banTimer); if (this.cityLoop) cancelAnimationFrame(this.cityLoop); if (this.kaijuLoopRef) cancelAnimationFrame(this.kaijuLoopRef); }
             showScreen(id) { document.querySelectorAll('[id^="screen-"]').forEach(el => el.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
             showTitle() { this.score = 0; document.getElementById('score-display').innerText = this.score; this.showScreen('screen-title'); }
