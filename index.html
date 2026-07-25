@@ -137,20 +137,20 @@
 
     <div id="game-container" class="relative w-full max-w-md h-full max-h-[850px] bg-white sm:rounded-xl shadow-2xl overflow-hidden flex flex-col">
         <header class="h-[60px] bg-red-600 text-white p-3 flex justify-between items-center z-50 shadow-md shrink-0 relative">
-            <div class="text-xl brand-font tracking-wider">rollin ð£</div>
+            <div class="text-xl brand-font tracking-wider">rollin 🍣</div>
             <div class="text-sm font-semibold bg-red-800 px-3 py-1 rounded-full">Score: <span id="score-display">0</span></div>
         </header>
 
         <!-- SCREENS -->
         <div id="screen-title" class="absolute inset-0 bg-[#fcebc5] flex flex-col items-center justify-center p-6 z-[60] text-center">
-            <div class="text-7xl mb-4 animate-bounce">ð±</div>
+            <div class="text-7xl mb-4 animate-bounce">🍱</div>
             <h1 class="text-6xl text-red-600 mb-2 brand-font">rollin</h1>
             <p class="text-gray-600 mb-8 text-lg font-semibold">Roll. Slice. Serve.</p>
             <button id="btn-open-sushi-bar" class="bg-red-600 text-white text-xl py-4 px-10 rounded-full shadow-lg hover:bg-red-700 transition transform hover:scale-105 font-bold border-4 border-red-800">Open Sushi Bar</button>
         </div>
 
         <div id="screen-order" class="hidden absolute inset-0 bg-orange-50 flex flex-col items-center justify-center p-6 z-[60] text-center">
-            <div class="text-7xl mb-6">ð§</div>
+            <div class="text-7xl mb-6">🧔</div>
             <div class="bg-white p-6 rounded-2xl shadow-xl relative mb-12 border-2 border-gray-100 w-full">
                 <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[15px] border-l-transparent border-t-[20px] border-t-white border-r-[15px] border-r-transparent"></div>
                 <h2 class="text-2xl font-bold mb-2 text-gray-400 uppercase text-xs tracking-widest">New Order</h2>
@@ -162,10 +162,10 @@
         <div id="screen-prep" class="hidden flex-1 flex flex-col bg-gray-50 relative z-30 h-full">
             <div class="bg-white px-4 py-2 flex justify-between items-center shadow-sm shrink-0 z-10">
                 <span class="text-gray-500 text-xs font-bold uppercase">Making: <span id="prep-target-name" class="text-red-600">...</span></span>
-                <button id="btn-toggle-recipe" class="text-blue-500 text-sm font-bold">ð Recipe</button>
+                <button id="btn-toggle-recipe" class="text-blue-500 text-sm font-bold">📖 Recipe</button>
             </div>
             <div id="recipe-overlay" class="hidden absolute top-12 left-4 right-4 bottom-20 bg-yellow-100 border-4 border-yellow-300 p-4 rounded-xl shadow-2xl z-50 text-sm flex flex-col">
-                <h3 class="font-bold mb-3 text-yellow-900 text-lg border-b border-yellow-300 pb-2">Chef's Notes ð</h3>
+                <h3 class="font-bold mb-3 text-yellow-900 text-lg border-b border-yellow-300 pb-2">Chef's Notes 📝</h3>
                 <div class="flex-1 overflow-y-auto space-y-3 pr-2" id="recipe-list-container"></div>
                 <button id="btn-close-recipe" class="mt-4 w-full bg-yellow-500 hover:bg-yellow-600 text-white py-2 rounded-lg font-bold shadow shrink-0">Got it!</button>
             </div>
@@ -173,7 +173,7 @@
                 <div id="mat-contents" class="w-64 h-64 bg-white/20 backdrop-blur-sm rounded-lg border-2 border-white/30 flex flex-wrap content-center justify-center gap-2 p-2 shadow-inner overflow-y-auto"></div>
                 <div class="absolute bottom-6 w-full px-6 z-50">
                     <button id="btn-ready-roll" class="w-full bg-red-600 text-white py-4 rounded-full shadow-xl hover:bg-red-700 font-bold text-xl uppercase tracking-widest disabled:opacity-50 disabled:cursor-not-allowed border-2 border-white/50">Ready to Roll</button>
-                    <div class="flex justify-between mt-4"><button id="btn-reset-mat" class="text-white/80 font-bold text-sm bg-black/20 px-4 py-2 rounded-full hover:bg-black/30">âº Reset</button></div>
+                    <div class="flex justify-between mt-4"><button id="btn-reset-mat" class="text-white/80 font-bold text-sm bg-black/20 px-4 py-2 rounded-full hover:bg-black/30">↺ Reset</button></div>
                 </div>
             </div>
             <div class="bg-white p-2 border-t border-gray-200 shrink-0 shadow-[0_-5px_15px_rgba(0,0,0,0.1)] z-20 h-48 overflow-y-auto"><div class="grid grid-cols-4 gap-2" id="ingredient-grid"></div></div>
@@ -181,7 +181,7 @@
 
         <div id="screen-roll" class="hidden absolute left-0 right-0 bottom-0 top-[60px] bg-[#3a3a3a] flex flex-col z-30">
             <div class="absolute top-10 w-full text-center z-20 pointer-events-none"><h2 class="text-4xl text-white font-bold drop-shadow-md animate-pulse">SWIPE UP!</h2><p class="text-gray-300 text-sm">Roll the mat tight</p></div>
-            <div id="rolling-area" class="relative w-full h-full flex items-end justify-center overflow-hidden bg-gray-800"><div class="absolute bottom-20 w-64 h-32 bg-white/10 rounded-lg flex items-center justify-center gap-2 z-10"><span class="text-4xl filter drop-shadow-lg">ððð¥</span></div><div id="rolling-mat-cover" class="absolute -bottom-[80%] left-0 right-0 h-[100%] bamboo-texture z-30 rounded-t-xl shadow-[0_-10px_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out border-t-4 border-[#bc8a5f]"><div class="w-full text-center mt-4 text-white/50 text-4xl">â¬ï¸</div></div></div>
+            <div id="rolling-area" class="relative w-full h-full flex items-end justify-center overflow-hidden bg-gray-800"><div class="absolute bottom-20 w-64 h-32 bg-white/10 rounded-lg flex items-center justify-center gap-2 z-10"><span class="text-4xl filter drop-shadow-lg">🍚🐟🥑</span></div><div id="rolling-mat-cover" class="absolute -bottom-[80%] left-0 right-0 h-[100%] bamboo-texture z-30 rounded-t-xl shadow-[0_-10px_20px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-out border-t-4 border-[#bc8a5f]"><div class="w-full text-center mt-4 text-white/50 text-4xl">⬆️</div></div></div>
         </div>
 
         <!-- IRON CHEF MODE -->
@@ -195,7 +195,7 @@
                     <div class="w-32 h-4 bg-gray-800 border-2 border-white mt-1"><div id="ic-hype-bar" class="h-full bg-green-500 w-1/2 transition-all"></div></div>
                 </div>
                 <div class="flex flex-col items-center animate-bounce">
-                    <div class="text-6xl">ð§âð³</div>
+                    <div class="text-6xl">🧑‍🍳</div>
                     <span class="text-[10px] font-bold bg-white text-black px-1 mt-1">MOTO</span>
                 </div>
             </div>
@@ -220,7 +220,7 @@
         </div>
 
         <div id="screen-humiliation" class="hidden absolute inset-0 bg-black z-[140] flex flex-col items-center justify-center p-6 text-center text-white">
-            <div class="text-8xl mb-4 grayscale opacity-50">ðº</div>
+            <div class="text-8xl mb-4 grayscale opacity-50">📺</div>
             <h1 class="text-4xl text-red-600 font-bold mb-4 brand-font">CANCELED!</h1>
             <p class="text-lg mb-8">You humiliated the nation.<br>Ratings plummeted.</p>
             <div class="bg-white/10 p-4 rounded text-xs font-mono text-left w-full max-w-xs mb-8">
@@ -230,7 +230,7 @@
             <button id="btn-humiliation-restart" class="border border-white px-8 py-3 hover:bg-white hover:text-black transition">Fade to Obscurity</button>
         </div>
 
-        <div id="screen-cut" class="hidden absolute left-0 right-0 bottom-0 top-[60px] bg-[#e3d5ca] flex flex-col z-30"><div class="bg-white/80 p-4 text-center"><h2 class="text-2xl font-bold brand-font text-gray-700">Slice It!</h2><p class="text-xs text-gray-500">Tap the roll 3 times</p></div><div id="sushi-cut-area" class="flex-1 flex items-center justify-center p-8 relative"><div class="w-full h-64 bg-[#8b5a2b] rounded-lg shadow-2xl flex items-center justify-center relative border-4 border-[#6b4226]"><div id="sushi-roll-object" class="w-[90%] h-24 sushi-roll-long shadow-lg transform transition duration-100"><div class="sushi-rice-inner"><span class="text-2xl opacity-50">ð¥ð</span></div><div id="cut-1" class="cut-line left-[25%]"></div><div id="cut-2" class="cut-line left-[50%]"></div><div id="cut-3" class="cut-line left-[75%]"></div></div></div></div></div>
+        <div id="screen-cut" class="hidden absolute left-0 right-0 bottom-0 top-[60px] bg-[#e3d5ca] flex flex-col z-30"><div class="bg-white/80 p-4 text-center"><h2 class="text-2xl font-bold brand-font text-gray-700">Slice It!</h2><p class="text-xs text-gray-500">Tap the roll 3 times</p></div><div id="sushi-cut-area" class="flex-1 flex items-center justify-center p-8 relative"><div class="w-full h-64 bg-[#8b5a2b] rounded-lg shadow-2xl flex items-center justify-center relative border-4 border-[#6b4226]"><div id="sushi-roll-object" class="w-[90%] h-24 sushi-roll-long shadow-lg transform transition duration-100"><div class="sushi-rice-inner"><span class="text-2xl opacity-50">🥑🐟</span></div><div id="cut-1" class="cut-line left-[25%]"></div><div id="cut-2" class="cut-line left-[50%]"></div><div id="cut-3" class="cut-line left-[75%]"></div></div></div></div></div>
         
         <div id="screen-plate" class="hidden absolute left-0 right-0 bottom-0 top-[60px] bg-slate-200 flex flex-col z-30">
             <div class="bg-white p-3 shadow text-center z-10 flex flex-col items-center justify-center space-y-2 shrink-0">
@@ -241,27 +241,27 @@
                 <div id="plating-message" class="text-xs font-bold text-red-500 bg-red-50 px-3 py-1 rounded-full">Need: Sushi + Wasabi + Sticks</div>
             </div>
             <div class="h-1/3 bg-slate-300 flex items-center justify-around p-4 border-b border-white/50 shrink-0">
-                <div id="stage-sushi" class="cursor-pointer flex flex-col items-center p-2 bg-white/30 rounded-lg"><span class="text-5xl">ð£</span></div>
-                <div id="stage-wasabi" class="cursor-pointer flex flex-col items-center p-2 bg-white/30 rounded-lg"><span class="text-4xl">ð¢</span></div>
-                <div id="stage-chopsticks" class="cursor-pointer flex flex-col items-center p-2 bg-white/30 rounded-lg"><span class="text-4xl">ð¥¢</span></div>
+                <div id="stage-sushi" class="cursor-pointer flex flex-col items-center p-2 bg-white/30 rounded-lg"><span class="text-5xl">🍣</span></div>
+                <div id="stage-wasabi" class="cursor-pointer flex flex-col items-center p-2 bg-white/30 rounded-lg"><span class="text-4xl">🟢</span></div>
+                <div id="stage-chopsticks" class="cursor-pointer flex flex-col items-center p-2 bg-white/30 rounded-lg"><span class="text-4xl">🥢</span></div>
             </div>
             <div class="flex-1 flex items-center justify-center relative">
                 <div class="w-72 h-72 bg-white rounded-full shadow border-8 border-gray-100 flex items-center justify-center relative overflow-hidden">
-                    <div id="plate-sushi" class="absolute pop-in hidden"><span class="text-6xl">ð£ð£ð£</span></div>
-                    <div id="plate-wasabi" class="absolute top-10 right-14 pop-in hidden"><span class="text-3xl">ð¢</span></div>
-                    <div id="plate-chopsticks" class="absolute bottom-10 right-10 rotate-45 pop-in hidden"><span class="text-5xl text-gray-800">ð¥¢</span></div>
+                    <div id="plate-sushi" class="absolute pop-in hidden"><span class="text-6xl">🍣🍣🍣</span></div>
+                    <div id="plate-wasabi" class="absolute top-10 right-14 pop-in hidden"><span class="text-3xl">🟢</span></div>
+                    <div id="plate-chopsticks" class="absolute bottom-10 right-10 rotate-45 pop-in hidden"><span class="text-5xl text-gray-800">🥢</span></div>
                 </div>
             </div>
         </div>
 
         <div id="screen-rating" class="hidden absolute inset-0 bg-yellow-50 flex flex-col items-center justify-center p-6 z-[60] text-center">
-            <div class="text-6xl mb-4 animate-pulse">ð</div>
+            <div class="text-6xl mb-4 animate-pulse">😋</div>
             <h2 class="text-3xl text-gray-800 font-bold mb-2 brand-font">Delicious!</h2>
             <div id="star-display" class="text-5xl text-yellow-500 mb-6 flex gap-2 drop-shadow-sm"></div>
             <p id="rating-text" class="text-gray-600 mb-8 italic text-lg">"..."</p>
             <div class="flex gap-4">
                 <button id="btn-return-menu" class="bg-gray-300 text-gray-700 py-3 px-6 rounded-lg font-bold">Menu</button>
-                <button id="btn-next-order" class="bg-red-600 text-white py-3 px-10 rounded-lg shadow-lg hover:bg-red-700 font-bold">Next Order â¡ï¸</button>
+                <button id="btn-next-order" class="bg-red-600 text-white py-3 px-10 rounded-lg shadow-lg hover:bg-red-700 font-bold">Next Order ➡️</button>
             </div>
         </div>
         
@@ -277,27 +277,27 @@
                     <text x="150" y="155" text-anchor="middle" font-size="20" fill="#ef4444" font-weight="bold">POISON</text>
                 </svg>
                 <div class="absolute w-4 h-4 bg-green-500 rounded-full animate-pulse" style="left: 142px; top: 242px;"></div>
-                <div class="absolute text-2xl" style="left: 135px; top: 30px;">ð</div>
-                <div id="scalpel" class="absolute w-8 h-8 bg-gray-200 rounded-full border-2 border-gray-600 flex items-center justify-center text-xl shadow-lg" style="left:135px; top:250px;">ðª</div>
+                <div class="absolute text-2xl" style="left: 135px; top: 30px;">🏁</div>
+                <div id="scalpel" class="absolute w-8 h-8 bg-gray-200 rounded-full border-2 border-gray-600 flex items-center justify-center text-xl shadow-lg" style="left:135px; top:250px;">🔪</div>
             </div>
             <div class="mt-4 text-white text-center text-xs">Don't touch red walls!</div>
         </div>
 
         <div id="screen-kaiju" class="hidden absolute inset-0 bg-blue-300 z-[120] flex flex-col overflow-hidden">
-            <div class="absolute top-4 right-4 bg-white/80 p-2 rounded border-2 border-black retro-font text-xs z-20">EAT CHEF ð¨âð³</div>
+            <div class="absolute top-4 right-4 bg-white/80 p-2 rounded border-2 border-black retro-font text-xs z-20">EAT CHEF 👨‍🍳</div>
             <canvas id="kaiju-canvas" class="w-full h-full block"></canvas>
             <div class="absolute bottom-0 left-0 right-0 h-32 bg-gray-800 flex justify-between items-center p-4 z-20">
                 <div class="flex gap-4">
-                    <button class="w-16 h-16 bg-gray-600 rounded text-3xl shadow-lg active:scale-95" id="k-left">â¬ï¸</button>
-                    <button class="w-16 h-16 bg-gray-600 rounded text-3xl shadow-lg active:scale-95" id="k-right">â¡ï¸</button>
+                    <button class="w-16 h-16 bg-gray-600 rounded text-3xl shadow-lg active:scale-95" id="k-left">⬅️</button>
+                    <button class="w-16 h-16 bg-gray-600 rounded text-3xl shadow-lg active:scale-95" id="k-right">➡️</button>
                 </div>
-                <button class="w-24 h-24 bg-red-600 rounded-full text-white font-bold text-xl shadow-xl active:scale-95" id="k-smash">SMASH<br>ð</button>
+                <button class="w-24 h-24 bg-red-600 rounded-full text-white font-bold text-xl shadow-xl active:scale-95" id="k-smash">SMASH<br>👅</button>
             </div>
             <div id="kaiju-nuke" class="hidden absolute inset-0 z-[125] bg-white flex items-center justify-center nuke-flash pointer-events-none"></div>
         </div>
 
         <div id="screen-hospital" class="hidden absolute inset-0 bg-teal-100 z-[130] flex flex-col items-center pt-10">
-            <div class="text-6xl mb-4">ð¥</div>
+            <div class="text-6xl mb-4">🏥</div>
             <h1 class="text-2xl font-bold text-teal-800 mb-2">RECOVERY ROOM</h1>
             <p class="text-gray-600 text-xs mb-4">You survived the nuke. Your wallet didn't.</p>
             <div class="bg-white w-64 p-4 shadow-xl border-t-8 border-gray-800 receipt relative" id="hospital-bill">
@@ -317,49 +317,49 @@
             <div id="paid-stamp" class="hidden absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 border-4 border-red-600 text-red-600 font-bold text-4xl p-2 rotate-[-20deg] opacity-80">PAID</div>
         </div>
 
-        <div id="screen-court" class="hidden absolute inset-0 bg-[#3e2723] z-[120] flex flex-col"><div class="h-1/2 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')] flex items-end justify-center pb-4 relative border-b-8 border-black"><div class="text-9xl relative z-10">âï¸</div><div class="absolute top-4 left-4 bg-black text-red-500 font-bold p-2 border border-red-500">M.SLAUGHTER</div></div><div class="h-1/2 bg-gray-200 p-4 flex flex-col"><div class="bg-black text-green-400 font-mono p-2 mb-4 text-xs h-20 overflow-y-auto" id="court-log">PROSECUTOR: You served poison fish! Explain yourself!</div><div class="grid grid-cols-1 gap-2 flex-1" id="court-options"></div></div></div>
+        <div id="screen-court" class="hidden absolute inset-0 bg-[#3e2723] z-[120] flex flex-col"><div class="h-1/2 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')] flex items-end justify-center pb-4 relative border-b-8 border-black"><div class="text-9xl relative z-10">⚖️</div><div class="absolute top-4 left-4 bg-black text-red-500 font-bold p-2 border border-red-500">M.SLAUGHTER</div></div><div class="h-1/2 bg-gray-200 p-4 flex flex-col"><div class="bg-black text-green-400 font-mono p-2 mb-4 text-xs h-20 overflow-y-auto" id="court-log">PROSECUTOR: You served poison fish! Explain yourself!</div><div class="grid grid-cols-1 gap-2 flex-1" id="court-options"></div></div></div>
         
-        <div id="screen-prison" class="hidden absolute inset-0 bg-gray-800 z-[130] flex flex-col items-center justify-center relative"><div class="text-center mb-4"><div class="text-6xl mb-2">âï¸</div><h1 class="text-3xl text-gray-400 font-bold brand-font">PRISON</h1><p class="text-gray-500 text-xs">Serve the slop to get parole.</p><p class="text-white mt-2 font-mono">SERVED: <span id="prison-count">0</span>/10</p></div><div id="prison-serving-area" class="flex flex-col items-center"><div id="tray-area" class="relative w-64 h-40 bg-gray-700 rounded-lg border-4 border-gray-600 flex items-center justify-center mb-4 overflow-hidden slop-tray"><div class="text-gray-500 font-bold text-4xl select-none opacity-20">TRAY</div><div id="slop-container" class="absolute inset-0"></div></div><button id="btn-serve-slop" class="bg-orange-700 text-white py-3 px-8 rounded font-bold shadow-lg active:bg-orange-800">Use Ladle ð¥</button></div><div id="co-overlay" class="hidden absolute inset-0 bg-black/90 flex flex-col items-center justify-center p-4 z-50"><div class="text-8xl mb-4 co-face-enter" id="co-face">ð®ââï¸</div><p class="text-white text-center mb-6 font-bold" id="co-text">"You missed a spot, scum. Do it faster."</p><div id="co-buttons" class="w-full max-w-xs space-y-2"><button id="btn-resume-serving" class="w-full bg-blue-600 text-white py-3 rounded font-bold">Yes Sir (Continue)</button><button id="btn-attack-co" class="w-full bg-red-600 text-white py-3 rounded font-bold border-2 border-red-800">SLAM FACE (Attack)</button></div></div><div id="solitary-game" class="hidden absolute inset-0 bg-green-900 flex flex-col p-2 z-[60]"><div class="flex justify-between items-center mb-2"><span class="text-white text-xs font-bold">SOLITARY</span><button id="btn-solitaire-draw" class="bg-blue-600 text-white text-xs px-3 py-1 rounded">DRAW</button></div><div class="flex justify-around mb-4 bg-green-800 p-2 rounded"><div id="found-0" class="foundation">Aâ¥</div><div id="found-1" class="foundation">Aâ¦</div><div id="found-2" class="foundation">Aâ£</div><div id="found-3" class="foundation">Aâ </div></div><div class="flex-1 flex items-center justify-center relative"><div id="current-card" class="card hidden shadow-2xl scale-150"></div><div class="absolute bottom-4 text-white text-[10px] text-center w-full">Tap card to move to foundation.<br>Complete 1 suit (A-K) to escape.</div></div></div></div>
+        <div id="screen-prison" class="hidden absolute inset-0 bg-gray-800 z-[130] flex flex-col items-center justify-center relative"><div class="text-center mb-4"><div class="text-6xl mb-2">⛓️</div><h1 class="text-3xl text-gray-400 font-bold brand-font">PRISON</h1><p class="text-gray-500 text-xs">Serve the slop to get parole.</p><p class="text-white mt-2 font-mono">SERVED: <span id="prison-count">0</span>/10</p></div><div id="prison-serving-area" class="flex flex-col items-center"><div id="tray-area" class="relative w-64 h-40 bg-gray-700 rounded-lg border-4 border-gray-600 flex items-center justify-center mb-4 overflow-hidden slop-tray"><div class="text-gray-500 font-bold text-4xl select-none opacity-20">TRAY</div><div id="slop-container" class="absolute inset-0"></div></div><button id="btn-serve-slop" class="bg-orange-700 text-white py-3 px-8 rounded font-bold shadow-lg active:bg-orange-800">Use Ladle 🥄</button></div><div id="co-overlay" class="hidden absolute inset-0 bg-black/90 flex flex-col items-center justify-center p-4 z-50"><div class="text-8xl mb-4 co-face-enter" id="co-face">👮‍♂️</div><p class="text-white text-center mb-6 font-bold" id="co-text">"You missed a spot, scum. Do it faster."</p><div id="co-buttons" class="w-full max-w-xs space-y-2"><button id="btn-resume-serving" class="w-full bg-blue-600 text-white py-3 rounded font-bold">Yes Sir (Continue)</button><button id="btn-attack-co" class="w-full bg-red-600 text-white py-3 rounded font-bold border-2 border-red-800">SLAM FACE (Attack)</button></div></div><div id="solitary-game" class="hidden absolute inset-0 bg-green-900 flex flex-col p-2 z-[60]"><div class="flex justify-between items-center mb-2"><span class="text-white text-xs font-bold">SOLITARY</span><button id="btn-solitaire-draw" class="bg-blue-600 text-white text-xs px-3 py-1 rounded">DRAW</button></div><div class="flex justify-around mb-4 bg-green-800 p-2 rounded"><div id="found-0" class="foundation">A♥</div><div id="found-1" class="foundation">A♦</div><div id="found-2" class="foundation">A♣</div><div id="found-3" class="foundation">A♠</div></div><div class="flex-1 flex items-center justify-center relative"><div id="current-card" class="card hidden shadow-2xl scale-150"></div><div class="absolute bottom-4 text-white text-[10px] text-center w-full">Tap card to move to foundation.<br>Complete 1 suit (A-K) to escape.</div></div></div></div>
         
-        <div id="screen-death" class="hidden absolute inset-0 bg-black z-[115] flex flex-col items-center justify-center"><div class="text-9xl animate-ping">ð</div><h1 class="text-red-600 text-4xl font-bold mt-8 brand-font">FLATLINE</h1></div>
+        <div id="screen-death" class="hidden absolute inset-0 bg-black z-[115] flex flex-col items-center justify-center"><div class="text-9xl animate-ping">💀</div><h1 class="text-red-600 text-4xl font-bold mt-8 brand-font">FLATLINE</h1></div>
 
         <!-- [EXISTING SCREENS: Judgment, Cut, Plate, Rating, Slap, Gameover, Bucket, Mop, Text, Battle, Chem Fail, Ban, Police, Home, Doodle, Yakuza Intro, Yakuza City, Yakuza Mission, Modal, Yakuza Fail] -->
-        <div id="screen-judgment" class="hidden absolute inset-0 bg-red-900/95 flex flex-col items-center justify-center p-6 z-[70] text-center text-white"><div class="text-8xl mb-4 animate-bounce">ð¤¬</div><h2 class="text-4xl font-bold mb-2 brand-font">STOP!</h2><p id="chef-comment" class="text-xl mb-8 font-mono bg-black/30 p-4 rounded text-red-200">...</p><button id="btn-judgment-action" class="bg-white text-red-900 text-lg py-3 px-10 rounded-full font-bold hover:bg-gray-200 shadow-xl">I'm Sorry Chef!</button></div>
+        <div id="screen-judgment" class="hidden absolute inset-0 bg-red-900/95 flex flex-col items-center justify-center p-6 z-[70] text-center text-white"><div class="text-8xl mb-4 animate-bounce">🤬</div><h2 class="text-4xl font-bold mb-2 brand-font">STOP!</h2><p id="chef-comment" class="text-xl mb-8 font-mono bg-black/30 p-4 rounded text-red-200">...</p><button id="btn-judgment-action" class="bg-white text-red-900 text-lg py-3 px-10 rounded-full font-bold hover:bg-gray-200 shadow-xl">I'm Sorry Chef!</button></div>
 
-        <div id="screen-gameover" class="hidden absolute inset-0 kitchen-floor flex flex-col items-center justify-center z-[80] overflow-hidden"><div class="absolute top-10 bg-black/50 p-4 rounded text-center backdrop-blur-sm z-20 w-full max-w-sm"><h1 class="text-4xl text-red-500 font-bold brand-font mb-2">YOU'RE FIRED!</h1><p id="cleanup-text" class="text-white font-bold text-sm uppercase tracking-wider">Clean this mess up & leave!</p><div id="cleanup-timer-display" class="hidden mt-2 panic-timer">00:00</div><p class="text-white/70 text-xs mt-1">(Tap items to trash them)</p></div><div id="mess-container" class="absolute inset-0 z-10"></div><div class="absolute bottom-4 z-20 flex flex-col items-center"><div class="text-6xl" id="trash-can">ðï¸</div></div><button id="btn-restart-game" class="hidden absolute bottom-20 bg-green-600 text-white text-xl py-3 px-12 rounded-full shadow-2xl hover:bg-green-600 font-bold border-4 border-white z-30 animate-bounce">Kitchen Clean. Restart?</button></div>
+        <div id="screen-gameover" class="hidden absolute inset-0 kitchen-floor flex flex-col items-center justify-center z-[80] overflow-hidden"><div class="absolute top-10 bg-black/50 p-4 rounded text-center backdrop-blur-sm z-20 w-full max-w-sm"><h1 class="text-4xl text-red-500 font-bold brand-font mb-2">YOU'RE FIRED!</h1><p id="cleanup-text" class="text-white font-bold text-sm uppercase tracking-wider">Clean this mess up & leave!</p><div id="cleanup-timer-display" class="hidden mt-2 panic-timer">00:00</div><p class="text-white/70 text-xs mt-1">(Tap items to trash them)</p></div><div id="mess-container" class="absolute inset-0 z-10"></div><div class="absolute bottom-4 z-20 flex flex-col items-center"><div class="text-6xl" id="trash-can">🗑️</div></div><button id="btn-restart-game" class="hidden absolute bottom-20 bg-green-600 text-white text-xl py-3 px-12 rounded-full shadow-2xl hover:bg-green-600 font-bold border-4 border-white z-30 animate-bounce">Kitchen Clean. Restart?</button></div>
 
         <div id="screen-bucket" class="hidden absolute inset-0 bg-slate-800 flex flex-col items-center justify-center z-[85]"><h2 class="text-white text-2xl font-bold mb-8 brand-font">PREP THE MOP!</h2><div id="bucket-timer-display" class="absolute top-10 right-10 hidden panic-timer">00:00</div><div class="relative w-40 h-48 border-4 border-gray-400 border-t-0 rounded-b-xl mb-10 overflow-hidden bg-gray-700"><div id="bucket-liquid" class="liquid-fill bg-blue-400 w-full h-0"></div></div><div id="bucket-buttons" class="grid grid-cols-3 gap-4 mb-8 w-full max-w-xs"></div><button id="btn-mop-ready" class="bg-gray-500 text-white py-3 px-8 rounded-full font-bold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors" disabled>Mix & Go</button></div>
 
         <div id="screen-mop" class="hidden absolute inset-0 kitchen-floor flex flex-col items-center justify-center z-[86]"><div class="absolute top-10 bg-black/60 p-4 rounded text-center backdrop-blur-sm z-20"><h1 class="text-3xl text-yellow-400 font-bold brand-font mb-2">SCRUB IT!</h1><div id="mop-timer-display" class="hidden mt-2 panic-timer">00:00</div></div><div id="stain-container" class="absolute inset-0 z-10 touch-none"></div><button id="btn-mop-done" class="hidden absolute bottom-20 bg-green-500 text-white text-xl py-3 px-12 rounded-full shadow-2xl hover:bg-green-600 font-bold border-4 border-white z-30 animate-bounce">Floor Sparkling. Restart?</button></div>
 
-        <div id="screen-text-message" class="hidden absolute inset-0 bg-black flex flex-col items-center justify-start pt-20 px-6 z-[95]"><div id="text-msg-bubble" class="bg-gray-800 w-full max-w-sm rounded-2xl p-4 flex items-start space-x-4 border border-gray-700 shadow-2xl msg-slide-down"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-3xl shrink-0">ð¨âð³</div><div><div class="flex justify-between items-baseline mb-1"><span class="text-white font-bold text-sm">HEAD CHEF</span><span class="text-gray-500 text-xs">now</span></div><p id="rehire-text-content" class="text-gray-200 text-sm leading-relaxed">Iâm short staffed, get the hell back in here.</p></div></div></div>
+        <div id="screen-text-message" class="hidden absolute inset-0 bg-black flex flex-col items-center justify-start pt-20 px-6 z-[95]"><div id="text-msg-bubble" class="bg-gray-800 w-full max-w-sm rounded-2xl p-4 flex items-start space-x-4 border border-gray-700 shadow-2xl msg-slide-down"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-3xl shrink-0">👨‍🍳</div><div><div class="flex justify-between items-baseline mb-1"><span class="text-white font-bold text-sm">HEAD CHEF</span><span class="text-gray-500 text-xs">now</span></div><p id="rehire-text-content" class="text-gray-200 text-sm leading-relaxed">I’m short staffed, get the hell back in here.</p></div></div></div>
 
-        <div id="screen-battle" class="hidden absolute inset-0 bg-white flex flex-col z-[98] retro-font border-8 border-gray-800"><div class="flex-1 bg-[#e0f8cf] relative flex flex-col overflow-hidden"><div class="absolute top-4 left-4 bg-white border-4 border-gray-800 p-2 rounded-lg z-10"><div class="text-[10px] font-bold">HEAD CHEF ð¨âð³</div><div class="w-32 h-4 bg-gray-300 border-2 border-gray-800 mt-1 relative"><div id="chef-hp-bar" class="h-full bg-green-500 w-full transition-all duration-300"></div></div></div><div id="chef-sprite" class="absolute top-16 right-8 text-8xl transform">ð¹</div><div class="absolute bottom-32 right-4 bg-white border-4 border-gray-800 p-2 rounded-lg z-10"><div class="text-[10px] font-bold">SCRUB (YOU) ð¤¡</div><div class="w-32 h-4 bg-gray-300 border-2 border-gray-800 mt-1 relative"><div id="player-hp-bar" class="h-full bg-green-500 w-full transition-all duration-300"></div></div><div class="text-[8px] mt-1">HP: <span id="player-hp-text">50/50</span></div></div><div id="player-sprite" class="absolute bottom-8 left-8 text-8xl transform scale-x-[-1]">ð³</div></div><div class="h-1/3 bg-gray-800 text-white p-4 border-t-8 border-gray-600 flex flex-col"><div id="battle-dialogue" class="flex-1 text-xs leading-relaxed mb-2 p-2 border-2 border-white rounded">Chef caught you slacking!</div><div id="battle-menu" class="grid grid-cols-2 gap-2 h-20"></div></div></div>
+        <div id="screen-battle" class="hidden absolute inset-0 bg-white flex flex-col z-[98] retro-font border-8 border-gray-800"><div class="flex-1 bg-[#e0f8cf] relative flex flex-col overflow-hidden"><div class="absolute top-4 left-4 bg-white border-4 border-gray-800 p-2 rounded-lg z-10"><div class="text-[10px] font-bold">HEAD CHEF 👨‍🍳</div><div class="w-32 h-4 bg-gray-300 border-2 border-gray-800 mt-1 relative"><div id="chef-hp-bar" class="h-full bg-green-500 w-full transition-all duration-300"></div></div></div><div id="chef-sprite" class="absolute top-16 right-8 text-8xl transform">👹</div><div class="absolute bottom-32 right-4 bg-white border-4 border-gray-800 p-2 rounded-lg z-10"><div class="text-[10px] font-bold">SCRUB (YOU) 🤡</div><div class="w-32 h-4 bg-gray-300 border-2 border-gray-800 mt-1 relative"><div id="player-hp-bar" class="h-full bg-green-500 w-full transition-all duration-300"></div></div><div class="text-[8px] mt-1">HP: <span id="player-hp-text">50/50</span></div></div><div id="player-sprite" class="absolute bottom-8 left-8 text-8xl transform scale-x-[-1]">😳</div></div><div class="h-1/3 bg-gray-800 text-white p-4 border-t-8 border-gray-600 flex flex-col"><div id="battle-dialogue" class="flex-1 text-xs leading-relaxed mb-2 p-2 border-2 border-white rounded">Chef caught you slacking!</div><div id="battle-menu" class="grid grid-cols-2 gap-2 h-20"></div></div></div>
 
-        <div id="screen-chem-fail" class="hidden absolute inset-0 bg-black flex flex-col items-center justify-center z-[100] overflow-hidden"><div id="chem-fail-bg" class="absolute inset-0 opacity-50"></div><div class="z-10 text-center p-4"><div class="text-8xl mb-4 animate-bounce" id="chem-fail-icon">â ï¸</div><h1 class="text-4xl text-red-500 font-bold brand-font mb-4">CRITICAL FAILURE</h1><p class="text-white text-xl font-bold" id="chem-fail-msg">...</p><p class="text-gray-400 text-xs mt-8">...</p><button id="btn-chem-restart" class="mt-8 bg-red-600 text-white py-2 px-6 rounded font-bold">Restart Game</button></div><div id="chem-anim-container" class="absolute inset-0 pointer-events-none"></div></div>
+        <div id="screen-chem-fail" class="hidden absolute inset-0 bg-black flex flex-col items-center justify-center z-[100] overflow-hidden"><div id="chem-fail-bg" class="absolute inset-0 opacity-50"></div><div class="z-10 text-center p-4"><div class="text-8xl mb-4 animate-bounce" id="chem-fail-icon">☠️</div><h1 class="text-4xl text-red-500 font-bold brand-font mb-4">CRITICAL FAILURE</h1><p class="text-white text-xl font-bold" id="chem-fail-msg">...</p><p class="text-gray-400 text-xs mt-8">...</p><button id="btn-chem-restart" class="mt-8 bg-red-600 text-white py-2 px-6 rounded font-bold">Restart Game</button></div><div id="chem-anim-container" class="absolute inset-0 pointer-events-none"></div></div>
 
-        <div id="screen-banned" class="hidden absolute inset-0 bg-black flex flex-col items-center justify-center z-[100]"><div class="text-[150px] mb-4 animate-pulse">ð</div><h1 class="text-6xl text-red-600 font-bold brand-font text-center mb-4">F*CK YOU</h1><p class="text-white text-3xl font-bold uppercase">GTFO</p><p class="text-gray-500 text-xs mt-8">(Reload to reset)</p></div>
+        <div id="screen-banned" class="hidden absolute inset-0 bg-black flex flex-col items-center justify-center z-[100]"><div class="text-[150px] mb-4 animate-pulse">🖕</div><h1 class="text-6xl text-red-600 font-bold brand-font text-center mb-4">F*CK YOU</h1><p class="text-white text-3xl font-bold uppercase">GTFO</p><p class="text-gray-500 text-xs mt-8">(Reload to reset)</p></div>
 
-        <div id="screen-police" class="hidden absolute inset-0 bg-black z-[101] flex flex-col items-center justify-center overflow-hidden siren-flash"><div class="text-9xl car-drive">ð</div><div class="mt-8 bg-black/80 text-blue-300 p-4 border-2 border-blue-500 rounded text-center max-w-sm"><p class="text-lg font-bold">THE COPS GAVE YOU A RIDE HOME.</p><p class="text-sm mt-2 text-white italic">"Stay out of trouble, kid."</p></div></div>
+        <div id="screen-police" class="hidden absolute inset-0 bg-black z-[101] flex flex-col items-center justify-center overflow-hidden siren-flash"><div class="text-9xl car-drive">🚓</div><div class="mt-8 bg-black/80 text-blue-300 p-4 border-2 border-blue-500 rounded text-center max-w-sm"><p class="text-lg font-bold">THE COPS GAVE YOU A RIDE HOME.</p><p class="text-sm mt-2 text-white italic">"Stay out of trouble, kid."</p></div></div>
 
-        <div id="screen-home-roll" class="hidden absolute inset-0 bg-emerald-900 z-[102] flex flex-col items-center justify-center"><h2 class="text-white font-bold text-2xl mb-4 mt-8 brand-font">CHILL TIME</h2><div class="w-64 h-64 bg-[#d4a373] rounded shadow-lg flex flex-col items-center justify-center relative mb-8"><div id="home-mat-contents" class="flex flex-col gap-1 items-center justify-center"><div class="text-gray-500 text-sm italic" id="home-roll-hint">Tap ingredients below</div></div></div><div id="home-ingredients" class="flex gap-4 mb-8"></div><button id="btn-light-it" class="bg-orange-500 text-white py-3 px-8 rounded-full font-bold shadow-lg disabled:opacity-50" disabled>Light It ð¥</button></div>
+        <div id="screen-home-roll" class="hidden absolute inset-0 bg-emerald-900 z-[102] flex flex-col items-center justify-center"><h2 class="text-white font-bold text-2xl mb-4 mt-8 brand-font">CHILL TIME</h2><div class="w-64 h-64 bg-[#d4a373] rounded shadow-lg flex flex-col items-center justify-center relative mb-8"><div id="home-mat-contents" class="flex flex-col gap-1 items-center justify-center"><div class="text-gray-500 text-sm italic" id="home-roll-hint">Tap ingredients below</div></div></div><div id="home-ingredients" class="flex gap-4 mb-8"></div><button id="btn-light-it" class="bg-orange-500 text-white py-3 px-8 rounded-full font-bold shadow-lg disabled:opacity-50" disabled>Light It 🔥</button></div>
 
         <div id="screen-doodle" class="hidden absolute inset-0 bg-[#f0f0f0] z-[103] flex flex-col"><div class="bg-emerald-600 text-white p-2 flex justify-between items-center shadow"><span class="font-bold retro-font text-xs">JUMPIN'</span><span class="font-bold retro-font text-xs">SCORE: <span id="doodle-score">0</span>/420</span></div><canvas id="doodle-canvas" class="flex-1 w-full bg-[#f0f0f0]"></canvas><div class="bg-gray-800 text-white text-[10px] text-center p-2">TAP LEFT/RIGHT TO MOVE</div></div>
 
-        <div id="screen-yakuza-intro" class="hidden absolute inset-0 bg-[#1a1a1a] z-[105] flex flex-col items-center justify-center text-white"><div class="text-8xl mb-6">ð¶ï¸</div><h1 class="text-3xl font-bold text-red-600 mb-4 brand-font">THE ALLEY</h1><div class="bg-gray-800 p-4 rounded border-l-4 border-red-600 max-w-sm text-sm mb-8"><p class="mb-2">"You passed out on shift."</p><p class="italic text-gray-400">The Yakuza boss looms over you.</p><p class="mt-2">"You owe us for lost business. Work it off or else."</p></div><button id="btn-yakuza-start" class="bg-red-700 hover:bg-red-600 text-white py-3 px-8 rounded font-bold">Get to work</button></div>
-        <div id="screen-yakuza-city" class="hidden absolute inset-0 bg-gray-800 z-[106] flex flex-col overflow-hidden"><div class="bg-black p-2 text-white flex justify-between items-center z-10"><span class="text-xs text-gray-400">CITY MAP</span><span class="font-bold text-green-500">DEBT PAID: <span id="yakuza-progress">0</span>/4</span></div><div id="city-map" class="relative flex-1 city-floor overflow-hidden"><div class="building w-20 h-20 top-4 left-4" id="build-sushi" style="background:#8b4513;">ð£</div><div class="building w-24 h-16 top-4 right-4" id="build-police" style="background:#1e3a8a;">ð</div><div class="building w-20 h-20 bottom-32 left-8" id="build-club" style="background:#9333ea;">ð</div><div class="building w-20 h-20 bottom-32 right-8" id="build-pawn" style="background:#ea580c;">ð</div><div class="building w-20 h-20 top-40 left-1/2 transform -translate-x-1/2" id="build-arcade" style="background:#059669;">ð¾</div><div class="building w-24 h-16 bottom-4 right-1/2 transform translate-x-1/2" id="build-casino" style="background:#dc2626;">ð°</div><div id="yakuza-player" class="player-dot top-1/2 left-1/2">ð¤¡</div></div><div class="h-48 bg-gray-900 flex p-4 z-10 gap-4 select-none"><div class="grid grid-cols-3 grid-rows-2 gap-2 flex-1 max-w-[200px]"><div></div><button class="dpad-btn text-2xl" id="dpad-up">â²</button><div></div><button class="dpad-btn text-2xl" id="dpad-left">â</button><button class="dpad-btn text-2xl" id="dpad-down">â¼</button><button class="dpad-btn text-2xl" id="dpad-right">â¶</button></div><div class="flex-1 flex items-center justify-center"><button id="btn-city-interact" class="w-24 h-24 rounded-full bg-gray-600 border-4 border-gray-400 text-white font-bold text-xl opacity-50 transition-all shadow-lg active:scale-95 flex flex-col items-center justify-center"><span>â</span><span class="text-[10px]">ENTER</span></button></div></div></div>
+        <div id="screen-yakuza-intro" class="hidden absolute inset-0 bg-[#1a1a1a] z-[105] flex flex-col items-center justify-center text-white"><div class="text-8xl mb-6">🕶️</div><h1 class="text-3xl font-bold text-red-600 mb-4 brand-font">THE ALLEY</h1><div class="bg-gray-800 p-4 rounded border-l-4 border-red-600 max-w-sm text-sm mb-8"><p class="mb-2">"You passed out on shift."</p><p class="italic text-gray-400">The Yakuza boss looms over you.</p><p class="mt-2">"You owe us for lost business. Work it off or else."</p></div><button id="btn-yakuza-start" class="bg-red-700 hover:bg-red-600 text-white py-3 px-8 rounded font-bold">Get to work</button></div>
+        <div id="screen-yakuza-city" class="hidden absolute inset-0 bg-gray-800 z-[106] flex flex-col overflow-hidden"><div class="bg-black p-2 text-white flex justify-between items-center z-10"><span class="text-xs text-gray-400">CITY MAP</span><span class="font-bold text-green-500">DEBT PAID: <span id="yakuza-progress">0</span>/4</span></div><div id="city-map" class="relative flex-1 city-floor overflow-hidden"><div class="building w-20 h-20 top-4 left-4" id="build-sushi" style="background:#8b4513;">🍣</div><div class="building w-24 h-16 top-4 right-4" id="build-police" style="background:#1e3a8a;">🚓</div><div class="building w-20 h-20 bottom-32 left-8" id="build-club" style="background:#9333ea;">💃</div><div class="building w-20 h-20 bottom-32 right-8" id="build-pawn" style="background:#ea580c;">💍</div><div class="building w-20 h-20 top-40 left-1/2 transform -translate-x-1/2" id="build-arcade" style="background:#059669;">👾</div><div class="building w-24 h-16 bottom-4 right-1/2 transform translate-x-1/2" id="build-casino" style="background:#dc2626;">🎰</div><div id="yakuza-player" class="player-dot top-1/2 left-1/2">🤡</div></div><div class="h-48 bg-gray-900 flex p-4 z-10 gap-4 select-none"><div class="grid grid-cols-3 grid-rows-2 gap-2 flex-1 max-w-[200px]"><div></div><button class="dpad-btn text-2xl" id="dpad-up">▲</button><div></div><button class="dpad-btn text-2xl" id="dpad-left">◀</button><button class="dpad-btn text-2xl" id="dpad-down">▼</button><button class="dpad-btn text-2xl" id="dpad-right">▶</button></div><div class="flex-1 flex items-center justify-center"><button id="btn-city-interact" class="w-24 h-24 rounded-full bg-gray-600 border-4 border-gray-400 text-white font-bold text-xl opacity-50 transition-all shadow-lg active:scale-95 flex flex-col items-center justify-center"><span>✋</span><span class="text-[10px]">ENTER</span></button></div></div></div>
         <div id="screen-yakuza-mission" class="hidden absolute inset-0 bg-black/90 z-[108] flex flex-col"><div class="p-4 text-center text-white"><h2 class="text-xl font-bold text-red-500">COLLECTION TIME</h2></div><div id="yakuza-spin-area" class="flex-1 flex flex-col items-center justify-center relative hidden"><div class="mb-4 text-white text-sm">STOP IN RED ZONE</div><div class="relative w-64 h-64 bg-gray-700 rounded-full border-4 border-gray-600 overflow-hidden shadow-2xl"><div id="spin-wheel" class="absolute inset-0 w-full h-full rounded-full"></div><div id="spin-needle" class="absolute top-0 left-1/2 w-1 h-1/2 bg-white origin-bottom transform -translate-x-1/2" style="transform-origin: 50% 100%;"></div></div><button id="btn-spin-stop" class="mt-12 bg-green-600 text-white text-2xl font-bold py-6 px-12 rounded-full">STOP!</button></div><div id="yakuza-simon-area" class="hidden flex-1 flex flex-col items-center justify-center"><div class="mb-4 text-white text-center">PROVE LOYALTY<br><span class="text-xs text-gray-400">Repeat Pattern</span></div><div class="grid grid-cols-2 gap-4" id="simon-grid"></div></div></div>
         <div id="yakuza-modal" class="hidden absolute inset-0 bg-black/80 z-[109] flex items-center justify-center p-4"><div class="bg-white p-6 rounded text-center max-w-sm"><p id="yakuza-modal-text" class="text-lg font-bold mb-4">Text</p><button id="btn-modal-close" class="bg-gray-800 text-white px-6 py-2 rounded">Close</button></div></div>
-        <div id="screen-yakuza-fail" class="hidden absolute inset-0 bg-black z-[110] flex items-center justify-center shot-flash"><div class="text-center"><div class="text-9xl mb-4">ð¥</div><h1 class="text-6xl text-red-600 font-bold brand-font mb-2">YOU DIED</h1><p class="text-gray-500">The Yakuza don't forgive.</p><button id="btn-yakuza-restart" class="mt-8 text-white border border-white px-4 py-2 hover:bg-white hover:text-black transition">New Life</button></div></div>
+        <div id="screen-yakuza-fail" class="hidden absolute inset-0 bg-black z-[110] flex items-center justify-center shot-flash"><div class="text-center"><div class="text-9xl mb-4">💥</div><h1 class="text-6xl text-red-600 font-bold brand-font mb-2">YOU DIED</h1><p class="text-gray-500">The Yakuza don't forgive.</p><button id="btn-yakuza-restart" class="mt-8 text-white border border-white px-4 py-2 hover:bg-white hover:text-black transition">New Life</button></div></div>
 
         <!-- HEALTH INSPECTOR DLC SCREENS -->
-        <div id="screen-inspector" class="hidden absolute inset-0 bg-gray-900 z-[110] flex flex-col items-center justify-center overflow-hidden"><div class="absolute top-0 left-0 right-0 bg-black/80 p-3 flex justify-between items-center z-20 text-white shadow-md"><div class="flex flex-col leading-none"><span class="font-bold text-lg text-yellow-400">INSPECTION!</span><span class="text-[10px] text-gray-400">Clean Hazards: <span id="hazards-left">0</span></span></div><span class="font-mono text-red-500 text-3xl font-bold bg-black px-2 rounded border border-red-900" id="inspector-timer">20</span></div><div class="absolute top-16 bg-white/10 px-4 py-1 rounded-full text-white text-[10px] z-20 backdrop-blur-sm border border-white/20">Tap: ð Rats | ð¦  Mold | â ï¸ Poison</div><div id="hazard-container" class="absolute inset-0 z-10 kitchen-floor"></div></div>
-        <div id="screen-condemned" class="hidden absolute inset-0 bg-stone-800 z-[112] flex flex-col items-center justify-center p-6 text-center"><div class="condemned-stamp mb-8"><h1 class="text-6xl text-red-500 font-bold brand-font">CONDEMNED</h1></div><p class="text-white text-lg font-bold mb-2">YOU FAILED INSPECTION.</p><p class="text-gray-400 text-sm mb-8">The city shut down your restaurant.<br>You need $500 to bribe the official.</p><button id="btn-start-food-truck" class="bg-orange-500 text-white py-4 px-8 rounded-full font-bold shadow-xl animate-bounce border-4 border-orange-700 hover:bg-orange-600 transition">Start Food Truck ð</button></div>
-        <div id="screen-food-truck" class="hidden absolute inset-0 bg-slate-700 z-[115] flex flex-col items-center"><div class="w-full bg-slate-800 p-4 shadow-md flex justify-between items-center text-white z-10 border-b-4 border-slate-900"><div class="flex flex-col"><span class="text-[10px] text-gray-400 uppercase tracking-widest">Bribe Fund</span><span class="text-green-400 font-bold text-2xl">$<span id="truck-cash">0</span> <span class="text-sm text-gray-500">/ $500</span></span></div><div class="font-mono text-red-400 text-3xl font-bold" id="truck-timer">20</div></div><div class="flex-1 w-full relative bg-[#333] flex flex-col items-center justify-end pb-8 overflow-hidden"><div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;"></div><div class="absolute top-12 left-0 right-0 h-48 flex items-center justify-center"><div id="truck-customer" class="text-9xl transition-all duration-100 transform cursor-pointer">ð§</div><div id="truck-speech" class="absolute top-0 right-10 bg-white text-black p-2 rounded-xl rounded-bl-none text-xs font-bold hidden">ð Burger!</div></div><div class="bg-gray-300 w-full h-40 absolute bottom-0 border-t-8 border-gray-400 shadow-inner flex items-center justify-center"></div><button id="btn-serve-burger" class="relative z-10 bg-orange-600 active:bg-orange-700 text-white w-32 h-32 rounded-full border-b-8 border-orange-800 shadow-2xl active:scale-95 active:border-b-0 active:translate-y-2 flex flex-col items-center justify-center transition-all"><span class="text-4xl drop-shadow-md">ð</span><span class="font-bold text-xs uppercase mt-1">SERVE</span></button></div></div>
+        <div id="screen-inspector" class="hidden absolute inset-0 bg-gray-900 z-[110] flex flex-col items-center justify-center overflow-hidden"><div class="absolute top-0 left-0 right-0 bg-black/80 p-3 flex justify-between items-center z-20 text-white shadow-md"><div class="flex flex-col leading-none"><span class="font-bold text-lg text-yellow-400">INSPECTION!</span><span class="text-[10px] text-gray-400">Clean Hazards: <span id="hazards-left">0</span></span></div><span class="font-mono text-red-500 text-3xl font-bold bg-black px-2 rounded border border-red-900" id="inspector-timer">20</span></div><div class="absolute top-16 bg-white/10 px-4 py-1 rounded-full text-white text-[10px] z-20 backdrop-blur-sm border border-white/20">Tap: 🐀 Rats | 🦠 Mold | ☠️ Poison</div><div id="hazard-container" class="absolute inset-0 z-10 kitchen-floor"></div></div>
+        <div id="screen-condemned" class="hidden absolute inset-0 bg-stone-800 z-[112] flex flex-col items-center justify-center p-6 text-center"><div class="condemned-stamp mb-8"><h1 class="text-6xl text-red-500 font-bold brand-font">CONDEMNED</h1></div><p class="text-white text-lg font-bold mb-2">YOU FAILED INSPECTION.</p><p class="text-gray-400 text-sm mb-8">The city shut down your restaurant.<br>You need $500 to bribe the official.</p><button id="btn-start-food-truck" class="bg-orange-500 text-white py-4 px-8 rounded-full font-bold shadow-xl animate-bounce border-4 border-orange-700 hover:bg-orange-600 transition">Start Food Truck 🚚</button></div>
+        <div id="screen-food-truck" class="hidden absolute inset-0 bg-slate-700 z-[115] flex flex-col items-center"><div class="w-full bg-slate-800 p-4 shadow-md flex justify-between items-center text-white z-10 border-b-4 border-slate-900"><div class="flex flex-col"><span class="text-[10px] text-gray-400 uppercase tracking-widest">Bribe Fund</span><span class="text-green-400 font-bold text-2xl">$<span id="truck-cash">0</span> <span class="text-sm text-gray-500">/ $500</span></span></div><div class="font-mono text-red-400 text-3xl font-bold" id="truck-timer">20</div></div><div class="flex-1 w-full relative bg-[#333] flex flex-col items-center justify-end pb-8 overflow-hidden"><div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;"></div><div class="absolute top-12 left-0 right-0 h-48 flex items-center justify-center"><div id="truck-customer" class="text-9xl transition-all duration-100 transform cursor-pointer">🧔</div><div id="truck-speech" class="absolute top-0 right-10 bg-white text-black p-2 rounded-xl rounded-bl-none text-xs font-bold hidden">🍔 Burger!</div></div><div class="bg-gray-300 w-full h-40 absolute bottom-0 border-t-8 border-gray-400 shadow-inner flex items-center justify-center"></div><button id="btn-serve-burger" class="relative z-10 bg-orange-600 active:bg-orange-700 text-white w-32 h-32 rounded-full border-b-8 border-orange-800 shadow-2xl active:scale-95 active:border-b-0 active:translate-y-2 flex flex-col items-center justify-center transition-all"><span class="text-4xl drop-shadow-md">🍔</span><span class="font-bold text-xs uppercase mt-1">SERVE</span></button></div></div>
     </div>
 
     <script>
-        const INGREDIENTS = { 'Rice': 'ð', 'Nori': 'â¬', 'Salmon': 'ð£', 'Tuna': 'ð', 'Crab': 'ð¦', 'Eel': 'ð', 'Shrimp': 'ð¤', 'Yellowtail': 'ð ', 'Tofu': 'â¬', 'Cucumber': 'ð¥', 'Avocado': 'ð¥', 'Lettuce': 'ð¥¬', 'Scallion': 'ð¿', 'Mango': 'ð¥­', 'Cream Cheese': 'ð§', 'Spicy Mayo': 'ð¶ï¸', 'Fugu': 'ð¡', 'Golden Tuna': 'ð', 'Chocolate': 'ð«', 'Ketchup': 'ð¥«', 'Hot Dog': 'ð­', 'Banana': 'ð', 'Old Sock': 'ð§¦', 'Rock': 'ðª¨' };
+        const INGREDIENTS = { 'Rice': '🍚', 'Nori': '⬛', 'Salmon': '🍣', 'Tuna': '🐟', 'Crab': '🦀', 'Eel': '🐍', 'Shrimp': '🍤', 'Yellowtail': '🐠', 'Tofu': '⬜', 'Cucumber': '🥒', 'Avocado': '🥑', 'Lettuce': '🥬', 'Scallion': '🌿', 'Mango': '🥭', 'Cream Cheese': '🧀', 'Spicy Mayo': '🌶️', 'Fugu': '🐡', 'Golden Tuna': '🌟', 'Chocolate': '🍫', 'Ketchup': '🥫', 'Hot Dog': '🌭', 'Banana': '🍌', 'Old Sock': '🧦', 'Rock': '🪨' };
         const RECIPES = { 'California Roll': ['Rice', 'Nori', 'Crab', 'Cucumber', 'Avocado'], 'Spicy Tuna Roll': ['Rice', 'Nori', 'Tuna', 'Spicy Mayo'], 'Salmon Roll': ['Rice', 'Nori', 'Salmon'], 'Philly Roll': ['Rice', 'Nori', 'Salmon', 'Cream Cheese', 'Cucumber'], 'Dragon Roll': ['Rice', 'Nori', 'Eel', 'Cucumber', 'Avocado'], 'Rainbow Roll': ['Rice', 'Nori', 'Crab', 'Cucumber', 'Avocado', 'Salmon', 'Tuna', 'Yellowtail'], 'Spider Roll': ['Rice', 'Nori', 'Crab', 'Lettuce', 'Spicy Mayo'], 'Veggie Roll': ['Rice', 'Nori', 'Cucumber', 'Avocado', 'Lettuce', 'Tofu'], 'Mango Roll': ['Rice', 'Nori', 'Salmon', 'Mango'], 'Shrimp Tempura': ['Rice', 'Nori', 'Shrimp', 'Avocado'], 'Yellowtail Scallion': ['Rice', 'Nori', 'Yellowtail', 'Scallion'], 'Alaska Roll': ['Rice', 'Nori', 'Salmon', 'Avocado', 'Cucumber'], 'Boston Roll': ['Rice', 'Nori', 'Shrimp', 'Lettuce', 'Cucumber'] };
         const CHEF_ANGRY_COMMENTS = ["This isn't sushi! It's a culinary shit-abyss!", "You absolute donut!", "Shit-winds are blowing!", "Garbage!", "Get out!", "It's RAW!", "Disaster!", "My grandma rolls better!", "Culinary vandalism!"];
         const CUSTOMER_COMMENTS = { 5: ["Chef's Kiss!"], 4: ["Tasty."], 3: ["Okay."], 1: ["Gross."] };
@@ -462,7 +462,7 @@
                 const bb = document.getElementById('bucket-buttons');
                 if(bb) {
                    const chems = ['Water', 'Bleach', 'Soap', 'Ammonia', 'Peroxide', 'Alcohol'];
-                   const icons = {'Water':'ð§','Bleach':'ð§´','Soap':'ð§¼','Ammonia':'â ï¸','Peroxide':'âª','Alcohol':'ðº'};
+                   const icons = {'Water':'💧','Bleach':'🧴','Soap':'🧼','Ammonia':'⚠️','Peroxide':'⚪','Alcohol':'🍺'};
                    bb.innerHTML = chems.map(c => `<button id="btn-chem-${c}" class="bg-gray-200 p-2 rounded text-xl">${icons[c]}<div class="text-[8px]">${c}</div></button>`).join('');
                    chems.forEach(c => document.getElementById(`btn-chem-${c}`)?.addEventListener('click', () => this.addToBucket(c)));
                 }
@@ -470,7 +470,7 @@
                 // Home Roll Buttons
                 const hb = document.getElementById('home-ingredients');
                 if(hb) {
-                    hb.innerHTML = `<button id="btn-home-herbs" class="bg-green-600 p-3 rounded-lg text-3xl shadow">ð¿</button><button id="btn-home-clay" class="bg-yellow-800 p-3 rounded-lg text-3xl shadow">ð¤</button><button id="btn-home-paper" class="bg-white p-3 rounded-lg text-3xl shadow">ð</button>`;
+                    hb.innerHTML = `<button id="btn-home-herbs" class="bg-green-600 p-3 rounded-lg text-3xl shadow">🌿</button><button id="btn-home-clay" class="bg-yellow-800 p-3 rounded-lg text-3xl shadow">🟤</button><button id="btn-home-paper" class="bg-white p-3 rounded-lg text-3xl shadow">📄</button>`;
                     document.getElementById('btn-home-herbs')?.addEventListener('click', () => this.addHomeIngredient('Herbs'));
                     document.getElementById('btn-home-clay')?.addEventListener('click', () => this.addHomeIngredient('Clay'));
                     document.getElementById('btn-home-paper')?.addEventListener('click', () => this.addHomeIngredient('Paper'));
@@ -687,16 +687,16 @@
 
             triggerKaijuTransformation() {
                 const mat = document.getElementById('mat-contents');
-                mat.innerHTML = '<div class="text-6xl kaiju-shake">ð±</div>';
+                mat.innerHTML = '<div class="text-6xl kaiju-shake">🍱</div>';
                 const txt = document.createElement('div');
                 txt.innerText = 'EVOLVING...';
                 txt.className = 'absolute bottom-20 text-red-600 font-bold animate-pulse text-2xl brand-font';
                 document.getElementById('screen-prep').appendChild(txt);
                 
                 this.tm.addTimeout(() => { mat.firstChild.classList.add('grow-monster'); }, 500);
-                this.tm.addTimeout(() => { mat.innerHTML = '<div class="text-6xl animate-ping">ð¥</div>'; }, 2000);
+                this.tm.addTimeout(() => { mat.innerHTML = '<div class="text-6xl animate-ping">💥</div>'; }, 2000);
                 this.tm.addTimeout(() => { 
-                    mat.innerHTML = '<div class="text-6xl" style="transform:scale(3)">ð¦</div>';
+                    mat.innerHTML = '<div class="text-6xl" style="transform:scale(3)">🦖</div>';
                     txt.innerText = 'ROAAAAAR!';
                 }, 2500);
                 this.tm.addTimeout(() => {
@@ -826,23 +826,23 @@
                 ctx.fillRect(this.kaiju.x+40, this.kaiju.y+10, 10,10);
                 
                 ctx.fillStyle = 'white'; ctx.fillRect(this.heli.x, this.heli.y, this.heli.w, this.heli.h);
-                ctx.fillStyle = 'black'; ctx.font = '20px Arial'; ctx.fillText('ð', this.heli.x, this.heli.y+30);
+                ctx.fillStyle = 'black'; ctx.font = '20px Arial'; ctx.fillText('🚁', this.heli.x, this.heli.y+30);
                 
                 ctx.fillStyle = 'yellow';
                 this.bullets.forEach(b => ctx.fillRect(b.x, b.y, 8, 8));
 
                 if (this.kaijuState === 'heli_exploding') {
                     this.heliExplosionFrame++;
-                    ctx.font = '60px Arial'; ctx.fillText('ð¥', this.heli.x, this.heli.y+40);
-                    ctx.font = '40px Arial'; ctx.fillText('ð±', this.heli.x+20, this.heli.y - this.heliExplosionFrame*2);
+                    ctx.font = '60px Arial'; ctx.fillText('💥', this.heli.x, this.heli.y+40);
+                    ctx.font = '40px Arial'; ctx.fillText('😱', this.heli.x+20, this.heli.y - this.heliExplosionFrame*2);
                     if(this.heliExplosionFrame > 100) { this.kaijuState = 'nuke_incoming'; this.nukeY = -100; }
                 } else if (this.kaijuState === 'nuke_incoming') {
                     this.nukeY += 5;
-                    ctx.font = '60px Arial'; ctx.fillText('ð', cvs.width/2 - 30, this.nukeY);
+                    ctx.font = '60px Arial'; ctx.fillText('🚀', cvs.width/2 - 30, this.nukeY);
                     if(this.nukeY > cvs.height - 200) {
                         this.kaijuState = 'game_over';
                         ctx.fillStyle = 'white'; ctx.fillRect(0,0,cvs.width, cvs.height);
-                        ctx.font = '150px Arial'; ctx.fillText('ð', cvs.width/2-75, cvs.height/2);
+                        ctx.font = '150px Arial'; ctx.fillText('🍄', cvs.width/2-75, cvs.height/2);
                         this.tm.addTimeout(() => {
                             this.transitionTo('screen-hospital');
                             document.getElementById('kaiju-nuke').classList.add('hidden');
@@ -882,7 +882,7 @@
                 }
             }
 
-            /* â FIXED SECTION: replaced missing this.remake() with a real retry flow */
+            /* ✅ FIXED SECTION: replaced missing this.remake() with a real retry flow */
             triggerChefAnger() { 
                 document.getElementById('chef-comment').innerText = CHEF_ANGRY_COMMENTS[Math.floor(Math.random() * CHEF_ANGRY_COMMENTS.length)];
 
@@ -899,7 +899,7 @@
 
                 this.transitionTo('screen-judgment'); 
             }
-            /* â END FIXED SECTION */
+            /* ✅ END FIXED SECTION */
 
             triggerGameOver() { 
                 this.gameOverCount++; 
