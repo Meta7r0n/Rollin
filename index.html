@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>rollin - Sushi Master V0.7.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Open+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -17,18 +17,29 @@
             -webkit-touch-callout: none;
         }
         
-        body { 
-            font-family: 'Open Sans', sans-serif; 
-            background-color: #fcebc5; 
-            overscroll-behavior: none; 
-            width: 100vw; 
-            height: 100vh; 
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            min-height: 100%;
             overflow: hidden;
         }
 
-        /* Game Container: Restrictive touch action for game area */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #fcebc5;
+            overscroll-behavior: none;
+            height: var(--app-height);
+            min-height: var(--app-height);
+        }
+
+        /* The visual viewport excludes mobile browser chrome; 100vh often does not. */
         #game-container {
-            touch-action: none; 
+            width: min(100%, 28rem);
+            height: var(--app-height);
+            max-height: var(--app-height);
+            min-height: 0;
+            touch-action: manipulation;
         }
 
         h1, h2, h3, .brand-font { font-family: 'Fredoka One', cursive; }
@@ -131,11 +142,125 @@
         .hazard:active { transform: scale(0.8); }
         .truck-customer-enter { animation: truckCustEnter 0.3s ease-out; }
         @keyframes truckCustEnter { from { transform: translateX(200%); } to { transform: translateX(0); } }
+
+        /* Mobile-browser viewport and safe-area layout */
+        :root {
+            --app-height: 100vh;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        @supports (height: 100dvh) {
+            :root { --app-height: 100dvh; }
+        }
+
+        #game-container > [id^="screen-"] {
+            min-height: 0;
+            max-height: 100%;
+        }
+
+        #screen-prep {
+            height: auto !important;
+            min-height: 0;
+            overflow: hidden;
+        }
+        #prep-workspace {
+            min-height: 0;
+            padding: 0.75rem 0.75rem 6.75rem;
+        }
+        #mat-contents {
+            width: min(16rem, calc(100vw - 2rem));
+            height: clamp(9.5rem, 32dvh, 16rem);
+            min-height: 0;
+            touch-action: pan-y;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        #prep-actions {
+            bottom: 0.65rem;
+            padding-inline: 0.75rem;
+        }
+        #ingredient-tray {
+            height: clamp(8.5rem, 24dvh, 12rem);
+            min-height: 8.5rem;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: max(0.5rem, var(--safe-bottom));
+        }
+        #ingredient-grid,
+        #recipe-list-container {
+            touch-action: pan-y;
+        }
+        .ingredient-btn {
+            min-height: 4.1rem;
+            touch-action: manipulation;
+        }
+        #recipe-overlay {
+            bottom: max(0.75rem, var(--safe-bottom));
+        }
+
+        #sushi-cut-area,
+        #screen-plate > .flex-1 {
+            min-height: 0;
+        }
+        #cutting-board {
+            height: clamp(10rem, 38dvh, 16rem);
+        }
+        #plate-board {
+            width: min(18rem, 72vw, 46dvh);
+            height: auto;
+            aspect-ratio: 1;
+            flex: 0 0 auto;
+        }
+
+        #doodle-canvas,
+        #kaiju-canvas {
+            display: block;
+            min-width: 0;
+            min-height: 0;
+            touch-action: none;
+        }
+        #kaiju-controls {
+            height: clamp(6.5rem, 17dvh, 8rem);
+            padding-bottom: max(1rem, var(--safe-bottom));
+        }
+        #yakuza-controls {
+            height: clamp(8rem, 22dvh, 12rem);
+            padding-bottom: max(1rem, var(--safe-bottom));
+        }
+
+        @media (max-height: 700px) {
+            #prep-workspace {
+                padding-top: 0.35rem;
+                padding-bottom: 5.6rem;
+            }
+            #mat-contents {
+                height: clamp(8rem, 29dvh, 11rem);
+            }
+            #prep-actions {
+                bottom: 0.35rem;
+            }
+            #btn-ready-roll {
+                padding-block: 0.65rem;
+                font-size: 1rem;
+            }
+            #btn-reset-mat {
+                padding-block: 0.4rem;
+            }
+            #ingredient-tray {
+                height: clamp(7.5rem, 25dvh, 9rem);
+                min-height: 7.5rem;
+            }
+            .ingredient-btn {
+                min-height: 3.6rem;
+                padding: 0.35rem;
+            }
+        }
     </style>
 </head>
-<body class="h-screen w-screen overflow-hidden flex flex-col items-center justify-center text-gray-800">
+<body class="overflow-hidden flex flex-col items-center justify-center text-gray-800">
 
-    <div id="game-container" class="relative w-full max-w-md h-full max-h-[850px] bg-white sm:rounded-xl shadow-2xl overflow-hidden flex flex-col">
+    <div id="game-container" class="relative bg-white sm:rounded-xl shadow-2xl overflow-hidden flex flex-col">
         <header class="h-[60px] bg-red-600 text-white p-3 flex justify-between items-center z-50 shadow-md shrink-0 relative">
             <div class="text-xl brand-font tracking-wider">rollin 🍣</div>
             <div class="text-sm font-semibold bg-red-800 px-3 py-1 rounded-full">Score: <span id="score-display">0</span></div>
@@ -169,14 +294,14 @@
                 <div class="flex-1 overflow-y-auto space-y-3 pr-2" id="recipe-list-container"></div>
                 <button id="btn-close-recipe" class="mt-4 w-full bg-yellow-500 hover:bg-yellow-600 text-white py-2 rounded-lg font-bold shadow shrink-0">Got it!</button>
             </div>
-            <div class="flex-1 bamboo-texture relative flex flex-col items-center justify-center overflow-hidden">
+            <div id="prep-workspace" class="flex-1 bamboo-texture relative flex flex-col items-center justify-center overflow-hidden">
                 <div id="mat-contents" class="w-64 h-64 bg-white/20 backdrop-blur-sm rounded-lg border-2 border-white/30 flex flex-wrap content-center justify-center gap-2 p-2 shadow-inner overflow-y-auto"></div>
-                <div class="absolute bottom-6 w-full px-6 z-50">
+                <div id="prep-actions" class="absolute w-full z-50">
                     <button id="btn-ready-roll" class="w-full bg-red-600 text-white py-4 rounded-full shadow-xl hover:bg-red-700 font-bold text-xl uppercase tracking-widest disabled:opacity-50 disabled:cursor-not-allowed border-2 border-white/50">Ready to Roll</button>
                     <div class="flex justify-between mt-4"><button id="btn-reset-mat" class="text-white/80 font-bold text-sm bg-black/20 px-4 py-2 rounded-full hover:bg-black/30">↺ Reset</button></div>
                 </div>
             </div>
-            <div class="bg-white p-2 border-t border-gray-200 shrink-0 shadow-[0_-5px_15px_rgba(0,0,0,0.1)] z-20 h-48 overflow-y-auto"><div class="grid grid-cols-4 gap-2" id="ingredient-grid"></div></div>
+            <div id="ingredient-tray" class="bg-white p-2 border-t border-gray-200 shrink-0 shadow-[0_-5px_15px_rgba(0,0,0,0.1)] z-20"><div class="grid grid-cols-4 gap-2" id="ingredient-grid"></div></div>
         </div>
 
         <div id="screen-roll" class="hidden absolute left-0 right-0 bottom-0 top-[60px] bg-[#3a3a3a] flex flex-col z-30">
@@ -230,7 +355,7 @@
             <button id="btn-humiliation-restart" class="border border-white px-8 py-3 hover:bg-white hover:text-black transition">Fade to Obscurity</button>
         </div>
 
-        <div id="screen-cut" class="hidden absolute left-0 right-0 bottom-0 top-[60px] bg-[#e3d5ca] flex flex-col z-30"><div class="bg-white/80 p-4 text-center"><h2 class="text-2xl font-bold brand-font text-gray-700">Slice It!</h2><p class="text-xs text-gray-500">Tap the roll 3 times</p></div><div id="sushi-cut-area" class="flex-1 flex items-center justify-center p-8 relative"><div class="w-full h-64 bg-[#8b5a2b] rounded-lg shadow-2xl flex items-center justify-center relative border-4 border-[#6b4226]"><div id="sushi-roll-object" class="w-[90%] h-24 sushi-roll-long shadow-lg transform transition duration-100"><div class="sushi-rice-inner"><span class="text-2xl opacity-50">🥑🐟</span></div><div id="cut-1" class="cut-line left-[25%]"></div><div id="cut-2" class="cut-line left-[50%]"></div><div id="cut-3" class="cut-line left-[75%]"></div></div></div></div></div>
+        <div id="screen-cut" class="hidden absolute left-0 right-0 bottom-0 top-[60px] bg-[#e3d5ca] flex flex-col z-30"><div class="bg-white/80 p-4 text-center"><h2 class="text-2xl font-bold brand-font text-gray-700">Slice It!</h2><p class="text-xs text-gray-500">Tap the roll 3 times</p></div><div id="sushi-cut-area" class="flex-1 flex items-center justify-center p-8 relative"><div id="cutting-board" class="w-full bg-[#8b5a2b] rounded-lg shadow-2xl flex items-center justify-center relative border-4 border-[#6b4226]"><div id="sushi-roll-object" class="w-[90%] h-24 sushi-roll-long shadow-lg transform transition duration-100"><div class="sushi-rice-inner"><span class="text-2xl opacity-50">🥑🐟</span></div><div id="cut-1" class="cut-line left-[25%]"></div><div id="cut-2" class="cut-line left-[50%]"></div><div id="cut-3" class="cut-line left-[75%]"></div></div></div></div></div>
         
         <div id="screen-plate" class="hidden absolute left-0 right-0 bottom-0 top-[60px] bg-slate-200 flex flex-col z-30">
             <div class="bg-white p-3 shadow text-center z-10 flex flex-col items-center justify-center space-y-2 shrink-0">
@@ -246,7 +371,7 @@
                 <div id="stage-chopsticks" class="cursor-pointer flex flex-col items-center p-2 bg-white/30 rounded-lg"><span class="text-4xl">🥢</span></div>
             </div>
             <div class="flex-1 flex items-center justify-center relative">
-                <div class="w-72 h-72 bg-white rounded-full shadow border-8 border-gray-100 flex items-center justify-center relative overflow-hidden">
+                <div id="plate-board" class="bg-white rounded-full shadow border-8 border-gray-100 flex items-center justify-center relative overflow-hidden">
                     <div id="plate-sushi" class="absolute pop-in hidden"><span class="text-6xl">🍣🍣🍣</span></div>
                     <div id="plate-wasabi" class="absolute top-10 right-14 pop-in hidden"><span class="text-3xl">🟢</span></div>
                     <div id="plate-chopsticks" class="absolute bottom-10 right-10 rotate-45 pop-in hidden"><span class="text-5xl text-gray-800">🥢</span></div>
@@ -286,7 +411,7 @@
         <div id="screen-kaiju" class="hidden absolute inset-0 bg-blue-300 z-[120] flex flex-col overflow-hidden">
             <div class="absolute top-4 right-4 bg-white/80 p-2 rounded border-2 border-black retro-font text-xs z-20">EAT CHEF 👨‍🍳</div>
             <canvas id="kaiju-canvas" class="w-full h-full block"></canvas>
-            <div class="absolute bottom-0 left-0 right-0 h-32 bg-gray-800 flex justify-between items-center p-4 z-20">
+            <div id="kaiju-controls" class="absolute bottom-0 left-0 right-0 bg-gray-800 flex justify-between items-center p-4 z-20">
                 <div class="flex gap-4">
                     <button class="w-16 h-16 bg-gray-600 rounded text-3xl shadow-lg active:scale-95" id="k-left">⬅️</button>
                     <button class="w-16 h-16 bg-gray-600 rounded text-3xl shadow-lg active:scale-95" id="k-right">➡️</button>
@@ -347,7 +472,7 @@
         <div id="screen-doodle" class="hidden absolute inset-0 bg-[#f0f0f0] z-[103] flex flex-col"><div class="bg-emerald-600 text-white p-2 flex justify-between items-center shadow"><span class="font-bold retro-font text-xs">JUMPIN'</span><span class="font-bold retro-font text-xs">SCORE: <span id="doodle-score">0</span>/420</span></div><canvas id="doodle-canvas" class="flex-1 w-full bg-[#f0f0f0]"></canvas><div class="bg-gray-800 text-white text-[10px] text-center p-2">TAP LEFT/RIGHT TO MOVE</div></div>
 
         <div id="screen-yakuza-intro" class="hidden absolute inset-0 bg-[#1a1a1a] z-[105] flex flex-col items-center justify-center text-white"><div class="text-8xl mb-6">🕶️</div><h1 class="text-3xl font-bold text-red-600 mb-4 brand-font">THE ALLEY</h1><div class="bg-gray-800 p-4 rounded border-l-4 border-red-600 max-w-sm text-sm mb-8"><p class="mb-2">"You passed out on shift."</p><p class="italic text-gray-400">The Yakuza boss looms over you.</p><p class="mt-2">"You owe us for lost business. Work it off or else."</p></div><button id="btn-yakuza-start" class="bg-red-700 hover:bg-red-600 text-white py-3 px-8 rounded font-bold">Get to work</button></div>
-        <div id="screen-yakuza-city" class="hidden absolute inset-0 bg-gray-800 z-[106] flex flex-col overflow-hidden"><div class="bg-black p-2 text-white flex justify-between items-center z-10"><span class="text-xs text-gray-400">CITY MAP</span><span class="font-bold text-green-500">DEBT PAID: <span id="yakuza-progress">0</span>/4</span></div><div id="city-map" class="relative flex-1 city-floor overflow-hidden"><div class="building w-20 h-20 top-4 left-4" id="build-sushi" style="background:#8b4513;">🍣</div><div class="building w-24 h-16 top-4 right-4" id="build-police" style="background:#1e3a8a;">🚓</div><div class="building w-20 h-20 bottom-32 left-8" id="build-club" style="background:#9333ea;">💃</div><div class="building w-20 h-20 bottom-32 right-8" id="build-pawn" style="background:#ea580c;">💍</div><div class="building w-20 h-20 top-40 left-1/2 transform -translate-x-1/2" id="build-arcade" style="background:#059669;">👾</div><div class="building w-24 h-16 bottom-4 right-1/2 transform translate-x-1/2" id="build-casino" style="background:#dc2626;">🎰</div><div id="yakuza-player" class="player-dot top-1/2 left-1/2">🤡</div></div><div class="h-48 bg-gray-900 flex p-4 z-10 gap-4 select-none"><div class="grid grid-cols-3 grid-rows-2 gap-2 flex-1 max-w-[200px]"><div></div><button class="dpad-btn text-2xl" id="dpad-up">▲</button><div></div><button class="dpad-btn text-2xl" id="dpad-left">◀</button><button class="dpad-btn text-2xl" id="dpad-down">▼</button><button class="dpad-btn text-2xl" id="dpad-right">▶</button></div><div class="flex-1 flex items-center justify-center"><button id="btn-city-interact" class="w-24 h-24 rounded-full bg-gray-600 border-4 border-gray-400 text-white font-bold text-xl opacity-50 transition-all shadow-lg active:scale-95 flex flex-col items-center justify-center"><span>✋</span><span class="text-[10px]">ENTER</span></button></div></div></div>
+        <div id="screen-yakuza-city" class="hidden absolute inset-0 bg-gray-800 z-[106] flex flex-col overflow-hidden"><div class="bg-black p-2 text-white flex justify-between items-center z-10"><span class="text-xs text-gray-400">CITY MAP</span><span class="font-bold text-green-500">DEBT PAID: <span id="yakuza-progress">0</span>/4</span></div><div id="city-map" class="relative flex-1 city-floor overflow-hidden"><div class="building w-20 h-20 top-4 left-4" id="build-sushi" style="background:#8b4513;">🍣</div><div class="building w-24 h-16 top-4 right-4" id="build-police" style="background:#1e3a8a;">🚓</div><div class="building w-20 h-20 bottom-32 left-8" id="build-club" style="background:#9333ea;">💃</div><div class="building w-20 h-20 bottom-32 right-8" id="build-pawn" style="background:#ea580c;">💍</div><div class="building w-20 h-20 top-40 left-1/2 transform -translate-x-1/2" id="build-arcade" style="background:#059669;">👾</div><div class="building w-24 h-16 bottom-4 right-1/2 transform translate-x-1/2" id="build-casino" style="background:#dc2626;">🎰</div><div id="yakuza-player" class="player-dot top-1/2 left-1/2">🤡</div></div><div id="yakuza-controls" class="bg-gray-900 flex p-4 z-10 gap-4 select-none"><div class="grid grid-cols-3 grid-rows-2 gap-2 flex-1 max-w-[200px]"><div></div><button class="dpad-btn text-2xl" id="dpad-up">▲</button><div></div><button class="dpad-btn text-2xl" id="dpad-left">◀</button><button class="dpad-btn text-2xl" id="dpad-down">▼</button><button class="dpad-btn text-2xl" id="dpad-right">▶</button></div><div class="flex-1 flex items-center justify-center"><button id="btn-city-interact" class="w-24 h-24 rounded-full bg-gray-600 border-4 border-gray-400 text-white font-bold text-xl opacity-50 transition-all shadow-lg active:scale-95 flex flex-col items-center justify-center"><span>✋</span><span class="text-[10px]">ENTER</span></button></div></div></div>
         <div id="screen-yakuza-mission" class="hidden absolute inset-0 bg-black/90 z-[108] flex flex-col"><div class="p-4 text-center text-white"><h2 class="text-xl font-bold text-red-500">COLLECTION TIME</h2></div><div id="yakuza-spin-area" class="flex-1 flex flex-col items-center justify-center relative hidden"><div class="mb-4 text-white text-sm">STOP IN RED ZONE</div><div class="relative w-64 h-64 bg-gray-700 rounded-full border-4 border-gray-600 overflow-hidden shadow-2xl"><div id="spin-wheel" class="absolute inset-0 w-full h-full rounded-full"></div><div id="spin-needle" class="absolute top-0 left-1/2 w-1 h-1/2 bg-white origin-bottom transform -translate-x-1/2" style="transform-origin: 50% 100%;"></div></div><button id="btn-spin-stop" class="mt-12 bg-green-600 text-white text-2xl font-bold py-6 px-12 rounded-full">STOP!</button></div><div id="yakuza-simon-area" class="hidden flex-1 flex flex-col items-center justify-center"><div class="mb-4 text-white text-center">PROVE LOYALTY<br><span class="text-xs text-gray-400">Repeat Pattern</span></div><div class="grid grid-cols-2 gap-4" id="simon-grid"></div></div></div>
         <div id="yakuza-modal" class="hidden absolute inset-0 bg-black/80 z-[109] flex items-center justify-center p-4"><div class="bg-white p-6 rounded text-center max-w-sm"><p id="yakuza-modal-text" class="text-lg font-bold mb-4">Text</p><button id="btn-modal-close" class="bg-gray-800 text-white px-6 py-2 rounded">Close</button></div></div>
         <div id="screen-yakuza-fail" class="hidden absolute inset-0 bg-black z-[110] flex items-center justify-center shot-flash"><div class="text-center"><div class="text-9xl mb-4">💥</div><h1 class="text-6xl text-red-600 font-bold brand-font mb-2">YOU DIED</h1><p class="text-gray-500">The Yakuza don't forgive.</p><button id="btn-yakuza-restart" class="mt-8 text-white border border-white px-4 py-2 hover:bg-white hover:text-black transition">New Life</button></div></div>
@@ -359,6 +484,18 @@
     </div>
 
     <script>
+
+        const syncAppViewport = () => {
+            const height = window.visualViewport?.height || window.innerHeight;
+            document.documentElement.style.setProperty('--app-height', Math.round(height) + 'px');
+            requestAnimationFrame(() => window.game?.handleViewportResize?.());
+        };
+
+        syncAppViewport();
+        window.addEventListener('resize', syncAppViewport, { passive: true });
+        window.addEventListener('orientationchange', syncAppViewport, { passive: true });
+        window.visualViewport?.addEventListener('resize', syncAppViewport, { passive: true });
+
         const INGREDIENTS = { 'Rice': '🍚', 'Nori': '⬛', 'Salmon': '🍣', 'Tuna': '🐟', 'Crab': '🦀', 'Eel': '🐍', 'Shrimp': '🍤', 'Yellowtail': '🐠', 'Tofu': '⬜', 'Cucumber': '🥒', 'Avocado': '🥑', 'Lettuce': '🥬', 'Scallion': '🌿', 'Mango': '🥭', 'Cream Cheese': '🧀', 'Spicy Mayo': '🌶️', 'Fugu': '🐡', 'Golden Tuna': '🌟', 'Chocolate': '🍫', 'Ketchup': '🥫', 'Hot Dog': '🌭', 'Banana': '🍌', 'Old Sock': '🧦', 'Rock': '🪨' };
         const RECIPES = { 'California Roll': ['Rice', 'Nori', 'Crab', 'Cucumber', 'Avocado'], 'Spicy Tuna Roll': ['Rice', 'Nori', 'Tuna', 'Spicy Mayo'], 'Salmon Roll': ['Rice', 'Nori', 'Salmon'], 'Philly Roll': ['Rice', 'Nori', 'Salmon', 'Cream Cheese', 'Cucumber'], 'Dragon Roll': ['Rice', 'Nori', 'Eel', 'Cucumber', 'Avocado'], 'Rainbow Roll': ['Rice', 'Nori', 'Crab', 'Cucumber', 'Avocado', 'Salmon', 'Tuna', 'Yellowtail'], 'Spider Roll': ['Rice', 'Nori', 'Crab', 'Lettuce', 'Spicy Mayo'], 'Veggie Roll': ['Rice', 'Nori', 'Cucumber', 'Avocado', 'Lettuce', 'Tofu'], 'Mango Roll': ['Rice', 'Nori', 'Salmon', 'Mango'], 'Shrimp Tempura': ['Rice', 'Nori', 'Shrimp', 'Avocado'], 'Yellowtail Scallion': ['Rice', 'Nori', 'Yellowtail', 'Scallion'], 'Alaska Roll': ['Rice', 'Nori', 'Salmon', 'Avocado', 'Cucumber'], 'Boston Roll': ['Rice', 'Nori', 'Shrimp', 'Lettuce', 'Cucumber'] };
         const CHEF_ANGRY_COMMENTS = ["This isn't sushi! It's a culinary shit-abyss!", "You absolute donut!", "Shit-winds are blowing!", "Garbage!", "Get out!", "It's RAW!", "Disaster!", "My grandma rolls better!", "Culinary vandalism!"];
@@ -433,6 +570,43 @@
                 const el = document.getElementById(screenId);
                 if(el) el.classList.remove('hidden');
                 else console.error("Screen not found:", screenId);
+            }
+
+
+            resizeCanvasToDisplaySize(canvas) {
+                if (!canvas) return false;
+                const rect = canvas.getBoundingClientRect();
+                const width = Math.max(1, Math.round(rect.width));
+                const height = Math.max(1, Math.round(rect.height));
+                if (canvas.width === width && canvas.height === height) return false;
+                canvas.width = width;
+                canvas.height = height;
+                return true;
+            }
+
+            getKaijuGround(canvas = document.getElementById('kaiju-canvas')) {
+                const controls = document.getElementById('kaiju-controls');
+                const controlsHeight = controls?.offsetHeight || 128;
+                return Math.max(100, canvas.height - controlsHeight - 16);
+            }
+
+            handleViewportResize() {
+                const kaijuCanvas = document.getElementById('kaiju-canvas');
+                const kaijuVisible = kaijuCanvas && !document.getElementById('screen-kaiju')?.classList.contains('hidden');
+                if (kaijuVisible && this.resizeCanvasToDisplaySize(kaijuCanvas)) {
+                    const ground = this.getKaijuGround(kaijuCanvas);
+                    if (this.kaiju) {
+                        this.kaiju.x = Math.max(-this.kaiju.w, Math.min(this.kaiju.x, kaijuCanvas.width));
+                        this.kaiju.y = this.kaiju.onGround
+                            ? ground - this.kaiju.h
+                            : Math.min(this.kaiju.y, ground - this.kaiju.h);
+                    }
+                }
+
+                const doodleCanvas = document.getElementById('doodle-canvas');
+                if (doodleCanvas && !document.getElementById('screen-doodle')?.classList.contains('hidden')) {
+                    this.resizeCanvasToDisplaySize(doodleCanvas);
+                }
             }
 
             setupUI() {
@@ -708,12 +882,11 @@
             startKaijuMode() {
                 this.transitionTo('screen-kaiju');
                 const canvas = document.getElementById('kaiju-canvas');
-                canvas.width = canvas.parentElement.offsetWidth;
-                canvas.height = canvas.parentElement.offsetHeight;
+                this.resizeCanvasToDisplaySize(canvas);
                 this.kaijuCtx = canvas.getContext('2d');
                 
                 // Reset Logic
-                const ground = canvas.height - 150;
+                const ground = this.getKaijuGround(canvas);
                 this.kaiju = { x: 50, y: ground-80, dy:0, w:60, h:80, onGround:true, hitFlash:0 };
                 this.heli = { x: canvas.width-100, y:100, w:80, h:40, dx:2, dy:0 };
                 this.buildings = []; this.bullets = [];
@@ -744,7 +917,7 @@
                 if(this.kaijuState !== 'playing') return;
                 
                 const cvs = document.getElementById('kaiju-canvas');
-                const ground = cvs.height - 150;
+                const ground = this.getKaijuGround(cvs);
                 
                 // Physics Y
                 this.kaiju.dy += 0.5;
@@ -813,7 +986,8 @@
                 const cvs = document.getElementById('kaiju-canvas');
                 
                 ctx.fillStyle = '#87CEEB'; ctx.fillRect(0,0,cvs.width, cvs.height);
-                ctx.fillStyle = '#654321'; ctx.fillRect(0, cvs.height-150, cvs.width, 150);
+                const ground = this.getKaijuGround(cvs);
+                ctx.fillStyle = '#654321'; ctx.fillRect(0, ground, cvs.width, cvs.height - ground);
                 
                 ctx.fillStyle = '#555';
                 this.buildings.forEach(b => ctx.fillRect(b.x, b.y, b.w, b.h));
