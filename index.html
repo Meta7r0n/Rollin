@@ -663,9 +663,16 @@
             // --- V0.6: RESPONSIVE CANVAS + UNIVERSAL INPUT CORE ---
             fitCanvas(canvas, store) {
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
-                canvas.width = Math.round(w * dpr);
-                canvas.height = Math.round(h * dpr);
+                const rect = canvas.getBoundingClientRect();
+                const parentRect = canvas.parentElement?.getBoundingClientRect();
+                const w = Math.max(1, rect.width || parentRect?.width || window.innerWidth || 1);
+                const h = Math.max(1, rect.height || parentRect?.height || window.visualViewport?.height || window.innerHeight || 1);
+                const pixelWidth = Math.max(1, Math.round(w * dpr));
+                const pixelHeight = Math.max(1, Math.round(h * dpr));
+                if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+                    canvas.width = pixelWidth;
+                    canvas.height = pixelHeight;
+                }
                 canvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
                 if (store) { store.W = w; store.H = h; }
             }
@@ -698,6 +705,11 @@
                 const onR = () => { clearTimeout(t); t = setTimeout(() => this.handleResize(), 120); };
                 window.addEventListener('resize', onR);
                 window.addEventListener('orientationchange', onR);
+                window.visualViewport?.addEventListener('resize', onR);
+                if ('ResizeObserver' in window) {
+                    this.gameResizeObserver = new ResizeObserver(onR);
+                    this.gameResizeObserver.observe(document.getElementById('game-container'));
+                }
             }
             handleResize() {
                 const visible = (id) => !document.getElementById(id).classList.contains('hidden');
@@ -842,10 +854,15 @@
             startPrep() { this.currentIngredients = []; this.renderMat(); document.getElementById('prep-target-name').innerText = this.currentOrder; document.getElementById('recipe-overlay').classList.add('hidden'); this.showScreen('screen-prep'); }
             addIngredient(name) { this.currentIngredients.push(name); this.renderMat(); }
             clearMat() { this.currentIngredients = []; this.renderMat(); }
+            hasAllKaijuIngredients() {
+                const selected = new Set(this.currentIngredients);
+                return Object.keys(INGREDIENTS)
+                    .filter(name => name !== 'Golden Tuna')
+                    .every(name => selected.has(name));
+            }
+
             renderMat() { const container = document.getElementById('mat-contents'); const btn = document.getElementById('btn-ready-roll'); container.innerHTML = '';
-                const uniqueIngredients = new Set(this.currentIngredients);
-                const allPossible = Object.keys(INGREDIENTS).length;
-                if(uniqueIngredients.size === allPossible) {
+                if (this.hasAllKaijuIngredients()) {
                     btn.classList.remove('fb-red');
                     btn.classList.add('fb-purple', 'animate-pulse');
                     btn.innerText = "SUMMON";
@@ -858,9 +875,7 @@
             toggleRecipe() { document.getElementById('recipe-overlay').classList.toggle('hidden'); }
 
             checkSpecialRolls() {
-                const uniqueIngredients = new Set(this.currentIngredients);
-                const allPossibleIngredients = Object.keys(INGREDIENTS);
-                if (uniqueIngredients.size === allPossibleIngredients.length) { this.startKaijuTransform(); return; }
+                if (this.hasAllKaijuIngredients()) { this.startKaijuTransform(); return; }
                 if (this.currentIngredients.includes('Fugu')) { this.hasFugu = true; this.startFuguSurgery(); } else { this.goToRollMode(); }
             }
             goToRollMode() { this.rollingInProgress = false; const c = document.getElementById('rolling-mat-cover'); c.style.transition = ''; c.style.transform = 'translateY(0)'; this.showScreen('screen-roll'); }
@@ -881,18 +896,20 @@
             // --- DOODLE JUMP (V0.6: responsive, DPR-aware, keyboard + touch) ---
             startDoodleJump() {
                 this.showScreen('screen-doodle');
-                const canvas = document.getElementById('doodle-canvas');
-                const d = this.dd = { canvas, ctx: canvas.getContext('2d'), W: 0, H: 0, score: 0, left: false, right: false, player: { x: 0, y: 0, w: 24, h: 24, dx: 0, dy: 0 }, platforms: [] };
-                this.fitCanvas(canvas, d);
-                d.player.x = d.W / 2; d.player.y = d.H / 2;
-                const gap = d.H / 7;
-                for (let i = 0; i < 8; i++) d.platforms.push({ x: Math.random() * (d.W - 60), y: d.H - 20 - gap * i, w: 60, h: 12 });
-                document.getElementById('doodle-score').innerText = '0';
-                const press = (x) => { if (x < d.W / 2) d.left = true; else d.right = true; };
-                const release = () => { d.left = false; d.right = false; };
-                canvas.onpointerdown = (e) => { e.preventDefault(); press(e.clientX - canvas.getBoundingClientRect().left); };
-                canvas.onpointerup = canvas.onpointercancel = release;
-                this.doodleFrame();
+                requestAnimationFrame(() => {
+                    const canvas = document.getElementById('doodle-canvas');
+                    const d = this.dd = { canvas, ctx: canvas.getContext('2d'), W: 0, H: 0, score: 0, left: false, right: false, player: { x: 0, y: 0, w: 24, h: 24, dx: 0, dy: 0 }, platforms: [] };
+                    this.fitCanvas(canvas, d);
+                    d.player.x = d.W / 2; d.player.y = d.H / 2;
+                    const gap = d.H / 7;
+                    for (let i = 0; i < 8; i++) d.platforms.push({ x: Math.random() * (d.W - 60), y: d.H - 20 - gap * i, w: 60, h: 12 });
+                    document.getElementById('doodle-score').innerText = '0';
+                    const press = (x) => { if (x < d.W / 2) d.left = true; else d.right = true; };
+                    const release = () => { d.left = false; d.right = false; };
+                    canvas.onpointerdown = (e) => { e.preventDefault(); press(e.clientX - canvas.getBoundingClientRect().left); };
+                    canvas.onpointerup = canvas.onpointercancel = release;
+                    this.doodleFrame();
+                });
             }
             resizeDoodle() {
                 const d = this.dd; if (!d) return;
