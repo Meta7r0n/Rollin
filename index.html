@@ -36,8 +36,8 @@
         /* The visual viewport excludes mobile browser chrome; 100vh often does not. */
         #game-container {
             width: min(100%, 28rem);
-            height: var(--app-height);
-            max-height: var(--app-height);
+            height: min(var(--app-height), 850px);
+            max-height: min(var(--app-height), 850px);
             min-height: 0;
             touch-action: manipulation;
         }
@@ -213,12 +213,20 @@
             flex: 0 0 auto;
         }
 
+        #screen-roll,
+        #sushi-cut-area,
+        #fugu-board,
+        #city-map,
+        #yakuza-controls,
+        #doodle-canvas,
+        #kaiju-canvas {
+            touch-action: none;
+        }
         #doodle-canvas,
         #kaiju-canvas {
             display: block;
             min-width: 0;
             min-height: 0;
-            touch-action: none;
         }
         #kaiju-controls {
             height: clamp(6.5rem, 17dvh, 8rem);
@@ -568,8 +576,13 @@
                 
                 // 3. Show target
                 const el = document.getElementById(screenId);
-                if(el) el.classList.remove('hidden');
-                else console.error("Screen not found:", screenId);
+                if(el) {
+                    el.classList.remove('hidden');
+                    el.scrollTop = 0;
+                    requestAnimationFrame(() => this.handleViewportResize());
+                } else {
+                    console.error("Screen not found:", screenId);
+                }
             }
 
 
