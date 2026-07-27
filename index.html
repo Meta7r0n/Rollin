@@ -150,12 +150,28 @@
         @keyframes receiptPrint { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
         /* ============ V0.6 RESPONSIVE LAYOUT ============ */
-        :root { --hud-h: calc(52px + env(safe-area-inset-top, 0px)); --safe-b: env(safe-area-inset-bottom, 0px); }
+        :root { --hud-h: calc(52px + env(safe-area-inset-top, 0px)); --safe-b: env(safe-area-inset-bottom, 0px); --app-h: 100dvh; }
         html, body { height: 100%; }
-        body { height: 100dvh; }
-        #game-container { width: 100vw; height: 100dvh; }
-        @media (min-width: 700px) and (min-height: 520px) { #game-container { width: min(580px, calc(100vw - 40px)); height: min(calc(100dvh - 40px), 980px); border-radius: 10px; } }
+        body { height: var(--app-h, 100dvh); }
+        #game-container { width: 100vw; height: var(--app-h, 100dvh); }
+        @media (min-width: 700px) and (min-height: 520px) { #game-container { width: min(580px, calc(100vw - 40px)); height: min(calc(var(--app-h, 100dvh) - 40px), 980px); border-radius: 10px; } }
         @media (max-width: 699px) { .flash-chrome { border: none; box-shadow: none; } }
+
+        /* Prep screen: keep the tray inside the live browser viewport and show multiple rows. */
+        #screen-prep, .prep-workspace { min-height: 0; }
+        .ingredient-tray {
+            height: clamp(9rem, 27dvh, 14rem);
+            overscroll-behavior-y: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        @media (min-width: 390px) and (max-width: 699px) {
+            #ingredient-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        }
+        @media (max-height: 620px) {
+            #mat-contents { width: min(13rem, 56vw); height: min(13rem, 56vw); }
+            .prep-actions { bottom: 0.75rem; }
+            #btn-ready-roll { padding-top: 0.75rem; padding-bottom: 0.75rem; font-size: 1.25rem; }
+        }
         .below-hud { top: var(--hud-h); }
         .hud-chip { position: absolute; z-index: 60; background: rgba(0,0,0,0.65); color: #fff; border: 2px solid #000; border-radius: 999px; padding: 7px 14px; font-family: 'Press Start 2P', cursive; font-size: 9px; box-shadow: 3px 3px 0 rgba(0,0,0,0.5); pointer-events: none; white-space: nowrap; }
         .touch-layer { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
@@ -252,7 +268,7 @@
         </div>
 
         <!-- PREP SCREEN -->
-        <div id="screen-prep" class="hidden flex-1 flex flex-col bg-gray-50 relative z-30 h-full">
+        <div id="screen-prep" class="hidden flex-1 min-h-0 flex flex-col bg-gray-50 relative z-30">
             <div class="bg-white px-4 py-2 flex justify-between items-center shadow-sm shrink-0 z-10 border-b-2 border-black">
                 <span class="text-gray-500 text-xs font-bold uppercase">Making: <span id="prep-target-name" class="text-red-600">...</span></span>
                 <button onclick="game.toggleRecipe()" class="fb fb-blue text-sm py-1 px-3" style="display:inline-flex;align-items:center;gap:4px;"><span data-spr="book" data-size="16"></span> RECIPE</button>
@@ -262,14 +278,14 @@
                 <div class="flex-1 overflow-y-auto space-y-3 pr-2" id="recipe-list-container"></div>
                 <button onclick="game.toggleRecipe()" class="fb fb-yellow mt-4 w-full py-2 text-xl shrink-0">GOT IT!</button>
             </div>
-            <div class="flex-1 bamboo-texture relative flex flex-col items-center justify-center overflow-hidden">
+            <div class="prep-workspace flex-1 min-h-0 bamboo-texture relative flex flex-col items-center justify-center overflow-hidden">
                 <div id="mat-contents" class="w-64 h-64 bg-white/25 backdrop-blur-sm rounded-lg border-4 border-black/60 flex flex-wrap content-center justify-center gap-2 p-2 shadow-inner overflow-y-auto"></div>
-                <div class="absolute bottom-6 w-full px-6 z-50">
+                <div class="prep-actions absolute bottom-6 w-full px-6 z-50">
                     <button id="btn-ready-roll" onclick="game.checkSpecialRolls()" class="fb fb-red w-full py-4 text-2xl uppercase">Ready to Roll</button>
                     <div class="flex justify-between mt-4"><button onclick="game.clearMat()" class="text-white font-bold text-sm bg-black/50 border-2 border-black px-4 py-2 rounded-full">↺ Reset</button></div>
                 </div>
             </div>
-            <div class="bg-white p-2 border-t-4 border-black shrink-0 z-20 h-48 overflow-y-auto"><div class="grid grid-cols-4 md:grid-cols-6 gap-2" id="ingredient-grid"></div></div>
+            <div id="ingredient-tray" class="ingredient-tray bg-white p-2 border-t-4 border-black shrink-0 z-20 overflow-y-auto"><div class="grid grid-cols-4 md:grid-cols-6 gap-2" id="ingredient-grid"></div></div>
         </div>
 
         <!-- ROLL SCREEN -->
@@ -702,7 +718,16 @@
             }
             initResize() {
                 let t;
-                const onR = () => { clearTimeout(t); t = setTimeout(() => this.handleResize(), 120); };
+                const syncAppHeight = () => {
+                    const height = window.visualViewport?.height || window.innerHeight;
+                    document.documentElement.style.setProperty('--app-h', `${Math.round(height)}px`);
+                };
+                const onR = () => {
+                    syncAppHeight();
+                    clearTimeout(t);
+                    t = setTimeout(() => this.handleResize(), 120);
+                };
+                syncAppHeight();
                 window.addEventListener('resize', onR);
                 window.addEventListener('orientationchange', onR);
                 window.visualViewport?.addEventListener('resize', onR);
